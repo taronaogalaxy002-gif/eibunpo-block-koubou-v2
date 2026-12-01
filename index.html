@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#382b21">
+<title>英文法ブロック工房</title>
+<style>
+:root{
+  --ink:#342b23;--muted:#786d60;--paper:#f5efe4;--paper2:#fffaf2;--wood:#725239;--wood-dark:#493527;--line:#d9cbb6;
+  --noun:#efaaa7;--noun-edge:#c96b67;--verb:#a9cef2;--verb-edge:#5c91c4;--adj:#cfe69b;--adj-edge:#8eaf55;
+  --adv:#aee3e7;--adv-edge:#5caab0;--aux:#d3b9ed;--aux-edge:#9472bc;--prep:#f0c9a8;--prep-edge:#bd8b64;--article:#d7d9dc;--article-edge:#9b9fa5;
+  --scale:.74;--shadow:0 5px 16px #39271613;
+}
+*{box-sizing:border-box}html{background:#e9e1d5}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:linear-gradient(145deg,#f8f2e8,#e9dece);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d09b49;outline-offset:2px}.app{max-width:1320px;margin:auto;padding:10px 13px 26px}.topbar{display:grid;grid-template-columns:auto minmax(250px,1fr) auto;align-items:center;gap:12px;background:linear-gradient(135deg,#604632,#38291f);color:#fff8eb;padding:9px 12px;border:1px solid #8b6a4c;border-radius:15px;box-shadow:0 5px 14px #33231327}.tabs{display:flex;gap:5px}.tab{border:1px solid #aa896a;border-radius:9px;padding:8px 14px;background:#ffffff12;color:#f8ead6;font-size:13px;font-weight:800;white-space:nowrap}.tab.active{background:#f7eddb;color:#493323;border-color:#f7eddb}.selector-row{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}.selector-row select{max-width:155px;min-width:90px;border:1px solid #b49673;border-radius:8px;background:#fff8ec;color:#493323;padding:8px 24px 8px 10px;font-size:13px;font-weight:800}.set-label{font-size:14px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top-button{border:1px solid #b49673;border-radius:9px;padding:8px 13px;background:#ffffff12;color:#fff8eb;font-size:13px;font-weight:800;white-space:nowrap}.subbar{display:flex;align-items:center;gap:13px;padding:8px 3px 10px;color:#665744}.size-control{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}.size-control input{width:min(220px,35vw);accent-color:#67845d}.size-value{min-width:38px;font-variant-numeric:tabular-nums}.help-button{border:1px solid #cdbb9f;background:#fffaf1;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800}.prompt-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 15px;margin:0 0 10px;background:linear-gradient(135deg,#fffdf8,#f5ead9);border:1px solid #deceb7;border-radius:13px;box-shadow:var(--shadow)}.prompt-tag{font-size:10px;letter-spacing:.15em;color:#987b55;font-weight:900}.prompt-ja{font-size:clamp(18px,2.3vw,26px);line-height:1.45;font-weight:900;margin:3px 0 4px}.prompt-sub{font-size:12px;color:#756752}.progress{font-weight:900;font-size:16px;color:#58704e;white-space:nowrap;align-self:center}.main-grid{display:grid;grid-template-columns:minmax(230px, .85fr) minmax(0,1.45fr);gap:10px;align-items:stretch}.panel{min-width:0;border:1px solid #d5c4aa;border-radius:13px;background:#fffaf2;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:linear-gradient(180deg,#f5ead8,#eee0ca);border-bottom:1px solid #ddcbb0}.panel-head h2{font-size:14px;margin:0;font-weight:900}.panel-head small{font-size:10px;color:#806c52}.drawer-tools{padding:8px 9px 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.drawer-tools input,.drawer-tools select{min-width:0;border:1px solid #d7c7af;border-radius:8px;padding:6px 8px;background:#fffdf8;font-size:11px}.drawer-tools input{flex:1 1 105px}.drawer-tools select{flex:0 1 auto}.drawer-content{padding:0 8px 9px;max-height:calc(100vh - 275px);min-height:390px;overflow:auto;scrollbar-width:thin}.drawer-category{margin:6px 0 8px;padding:6px 7px 8px;border:1px solid #e3d7c5;border-radius:9px;background:#fffdf9}.category-title{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:11px;font-weight:900;color:#5e5142}.category-dot{width:8px;height:8px;border-radius:3px;background:var(--cat)}.drawer-list{display:flex;flex-wrap:wrap;gap:5px}.drawer-item{display:flex;align-items:center;gap:3px;padding:3px 4px 3px 2px;min-height:37px;border:1px solid #e1d6c7;border-radius:7px;background:#fffaf1;max-width:100%}.drag-handle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:27px;flex:0 0 22px;border:0;border-radius:5px;background:#0000000a;color:#5d5347;font-size:16px;line-height:1;cursor:grab;user-select:none;touch-action:none}.drag-handle:active{cursor:grabbing}.drawer-word{border:1px solid var(--edge);background:var(--fill);border-radius:6px;padding:4px 7px;min-height:26px;font-size:calc(12px * var(--scale));line-height:1.1;font-weight:850;white-space:nowrap}.mini-tools{display:flex;gap:2px;align-items:center}.mini-tools button{border:0;background:#f1e9dc;border-radius:4px;padding:3px 4px;font-size:9px;font-weight:800;white-space:nowrap;min-height:22px}.mini-tools button:hover{background:#e5d8c4}.page-row{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 7px 9px}.page-row button{border:1px solid #d3c2a7;border-radius:7px;background:#fffaf1;padding:4px 9px;font-size:11px;font-weight:800}.page-row button:disabled{opacity:.35;cursor:default}.page-row span{font-size:10px;color:#786a58}.drop-hint{margin:4px 1px 0;padding:8px;border:1px dashed #cbb99c;border-radius:8px;text-align:center;color:#8b785f;font-size:10px}.bench-panel{display:flex;flex-direction:column;min-height:540px;position:relative}.bench-preview{padding:9px 11px 8px;background:linear-gradient(135deg,#fffdf8,#f4ead9);border-bottom:1px solid #e0d1bc}.preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-title{font-size:11px;font-weight:900;color:#806b50}.word-count{font-size:12px;color:#5c714e;font-weight:900;white-space:nowrap}.preview-text{min-height:22px;margin-top:5px;font-size:15px;line-height:1.45;font-weight:800;overflow-wrap:anywhere}.empty-diagram{display:flex;align-items:center;gap:7px;color:#94836c;font-weight:750;font-size:12px}.empty-diagram span{display:inline-block;border:1px dashed #c5b393;border-radius:6px;padding:4px 8px;background:#fff9ef}.bench-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px 10px;background:#faf5eb;border-bottom:1px solid #e6d9c6}.bench-toolbar .small-action{border:1px solid #d3c2a7;border-radius:7px;background:#fffaf1;padding:5px 8px;font-size:10px;font-weight:800}.bench-toolbar .copy-action{margin-left:auto}.bench-work{padding:9px 9px 8px;flex:1;min-height:320px;overflow:auto;background:linear-gradient(180deg,#fffdf8,#fbf6ec)}.stack-list{min-height:20px;position:relative;padding:0 2px}.stack-list.root-stack{min-height:290px}.insert-slot{height:3px;min-height:3px;margin:0 auto;position:relative;width:100%;border-radius:99px;transition:height .1s,background .1s;pointer-events:none}.insert-slot:after{content:'＋';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:22px;height:22px;align-items:center;justify-content:center;border:1px dashed #83a77b;border-radius:50%;background:#f4fff0;color:#53844b;font-size:15px;font-weight:900}.dragging .insert-slot{height:19px;pointer-events:auto}.dragging .insert-slot:after{display:flex}.insert-slot.active-target{height:25px;background:#79c66b;box-shadow:0 0 0 3px #79c66b25}.insert-slot.active-target:after{background:#5fae52;color:white;border:1px solid #4b9541;box-shadow:0 0 12px #6dbb5b}.placed-block{position:relative;margin:2px 0 3px;max-width:100%;border:1px solid var(--edge);background:var(--fill);border-radius:6px;box-shadow:0 2px 0 color-mix(in srgb,var(--edge) 45%,transparent);color:#302b26;overflow:visible}.placed-block:before{content:'';position:absolute;top:-4px;left:17px;width:25px;height:5px;border-radius:4px 4px 0 0;background:var(--fill);border:1px solid var(--edge);border-bottom:0}.placed-block:after{content:'';position:absolute;bottom:-4px;left:29px;width:22px;height:4px;border-radius:0 0 4px 4px;background:var(--fill);border:1px solid var(--edge);border-top:0}.block-bar{min-height:29px;display:flex;align-items:center;gap:5px;padding:3px 5px}.block-label{font-size:calc(13px * var(--scale));font-weight:950;line-height:1.15;white-space:nowrap}.block-type{font-size:9px;color:#4b443a;opacity:.72;margin-left:2px;white-space:nowrap}.block-actions{display:flex;align-items:center;gap:3px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.block-action{border:1px solid #ffffff80;background:#ffffff92;color:#3c342c;border-radius:4px;padding:2px 5px;min-height:20px;font-size:9px;font-weight:850;white-space:nowrap}.block-action:hover{background:#fff}.block-action.delete{color:#8b332c}.block-action.morph{background:#ffffffa6}.clause-block{position:relative;margin:4px 0 5px;padding:0 0 0 8px;border-left:4px solid var(--edge);border-top:2px solid var(--edge);border-bottom:2px solid var(--edge);border-radius:11px 0 0 11px;background:color-mix(in srgb,var(--fill) 20%,#fff);max-width:100%}.clause-block.widened{margin-right:-4px;padding-left:5px}.clause-head{display:flex;align-items:center;gap:4px;min-height:37px;padding:3px 4px 3px 0;background:color-mix(in srgb,var(--fill) 50%,#fff);border-radius:7px 0 0 0}.clause-heading{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:58px}.clause-word{font-size:calc(14px * var(--scale));font-weight:950;line-height:1.05;white-space:nowrap}.clause-class{font-size:8px;font-weight:800;line-height:1.15;color:#594e40;white-space:nowrap}.clause-base{height:5px;margin:0 0 0 9px;width:calc(100% - 10px);background:var(--fill);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);border-radius:0 0 0 4px}.clause-inner{margin:2px 0 3px 11px;padding:4px 5px 4px 6px;min-height:34px;border-radius:7px 0 0 7px;background:color-mix(in srgb,var(--fill) 34%,#fff);border-left:2px solid color-mix(in srgb,var(--edge) 60%,transparent)}.clause-inner .stack-list{min-height:24px}.clause-inner .insert-slot{width:100%}.clause-block.collapsed>.clause-inner{display:none}.gap-placeholder{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;margin:2px 3px 3px;padding:3px 7px;border:1px dashed var(--edge);border-radius:5px;background:#ffffff85;color:#665b4c;opacity:.62;font-size:calc(11px * var(--scale));font-style:italic}.gap-placeholder .drag-handle{width:17px;height:20px;flex-basis:17px;font-size:12px}.gap-placeholder button{border:0;background:transparent;color:#806c58;font-size:10px;padding:0 2px}.bench-bottom{display:flex;align-items:center;gap:8px;padding:9px 10px;border-top:1px solid #e1d1b9;background:linear-gradient(180deg,#f2e7d7,#e9dbc6)}.round-action{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #cab697;border-radius:50%;background:#fffaf1;font-size:18px;font-weight:900;box-shadow:0 2px 0 #5a442319}.round-action:disabled{opacity:.35;cursor:default}.hint-action{border:1px solid #cdbb9f;border-radius:9px;background:#fff;padding:8px 14px;font-size:12px;font-weight:900}.check-action{margin-left:auto;flex:1;max-width:300px;min-height:40px;border:1px solid #426f42;border-radius:10px;background:linear-gradient(180deg,#7fae72,#5c8c50);color:white;font-size:15px;font-weight:950;box-shadow:0 3px 0 #42643d}.check-action:hover{filter:brightness(1.04)}.check-action.success{background:linear-gradient(180deg,#80aa76,#527e49)}.status-panel,.hint-panel{margin:7px 9px 0;padding:9px 11px;border-radius:9px;font-size:12px;line-height:1.6}.status-panel{background:#fff4d7;border:1px solid #e5c56d;color:#5d4a25}.status-panel.good{background:#eef8e9;border-color:#a4ca95;color:#365e35}.status-panel h3{font-size:13px;margin:0 0 3px}.status-panel p{margin:3px 0}.hint-panel{background:#f5f0e3;border:1px solid #d9c9ab;color:#62523d}.hint-panel button{margin-top:6px;border:1px solid #b6a17f;border-radius:7px;background:#fffaf1;padding:5px 9px;font-size:11px;font-weight:900}.attention{outline:3px solid #f1c64f!important;box-shadow:0 0 0 5px #f1c64f2b!important;animation:attentionPulse .7s ease-in-out 2}@keyframes attentionPulse{50%{filter:brightness(1.08)}}.drawer.drag-over{outline:4px solid #78c66a;outline-offset:-5px;background:#edffe9}.drag-ghost{position:fixed;z-index:10000;pointer-events:none;padding:7px 10px;border:1px solid #6c9d5e;border-radius:8px;background:#e9f8e3;color:#315b2c;font-size:12px;font-weight:900;box-shadow:0 5px 18px #223a1c45;transform:translate(13px,13px);display:none}.toast{position:fixed;z-index:11000;left:50%;bottom:17px;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:9px 14px;border:1px solid #957954;border-radius:10px;background:#3f3024;color:#fff8ed;box-shadow:0 6px 20px #24180f44;font-size:12px;font-weight:800;text-align:center}.result-view{display:none;max-width:850px;margin:18px auto;padding:22px;background:#fffaf2;border:1px solid #dac9ad;border-radius:16px;box-shadow:var(--shadow)}.result-view.active{display:block}.result-view h1{margin:0 0 8px;font-size:28px}.result-kicker{font-size:11px;color:#8b7555;letter-spacing:.15em;font-weight:900}.result-view .result-subtitle{font-size:17px;font-weight:900;margin:5px 0}.result-view .result-message{font-size:14px;line-height:1.7;color:#665947}.last-card{margin:15px 0;padding:13px 15px;border:1px solid #d9c8ad;border-radius:12px;background:#f8f0e3}.last-card strong{display:block;font-size:18px;margin:4px 0}.result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.result-actions button{border:1px solid #c7b493;border-radius:9px;background:#fffaf2;padding:10px 15px;font-size:13px;font-weight:900}.result-actions .green{background:#668b5c;color:white;border-color:#52764a}.modal-backdrop{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:15px;background:#23180fb0}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:85vh;overflow:auto;border:1px solid #d9c5a2;border-radius:15px;background:#fffaf2;box-shadow:0 15px 55px #170f0b75;padding:17px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal h2{font-size:18px;margin:0}.modal-close{border:1px solid #d0bea0;background:#fff;border-radius:7px;padding:5px 9px}.modal p,.modal li{font-size:13px;line-height:1.7;color:#5f5140}.modal textarea{width:100%;min-height:150px;border:1px solid #d6c5a9;border-radius:9px;padding:9px;background:#fffdf8}.modal .save-note{margin-top:8px;border:0;background:#668b5c;color:white;border-radius:8px;padding:9px 15px;font-weight:900}.placeholder-level{max-width:650px;margin:25px auto;padding:28px;border:1px solid #d5c3a5;border-radius:14px;background:#fffaf2;text-align:center}.placeholder-level h2{margin:0 0 8px}.placeholder-level p{font-size:13px;line-height:1.7;color:#6f6251}.hidden{display:none!important}
+/* color system: clause color follows syntactic function; inner blocks keep their own POS colors */
+.pos-noun{--fill:var(--noun);--edge:var(--noun-edge)}.pos-verb{--fill:var(--verb);--edge:var(--verb-edge)}.pos-adj,.role-adj{--fill:var(--adj);--edge:var(--adj-edge)}.pos-adv,.role-adv{--fill:var(--adv);--edge:var(--adv-edge)}.pos-aux{--fill:var(--aux);--edge:var(--aux-edge)}.pos-prep{--fill:var(--prep);--edge:var(--prep-edge)}.pos-article{--fill:var(--article);--edge:var(--article-edge)}.role-noun{--fill:var(--noun);--edge:var(--noun-edge)}
+@media(max-width:760px){.app{padding:7px 7px 18px}.topbar{grid-template-columns:1fr auto;gap:6px}.tabs{grid-column:1/2}.selector-row{grid-column:1/3;grid-row:2;justify-content:flex-start}.top-button{grid-column:2;grid-row:1}.selector-row select{max-width:130px}.set-label{font-size:12px}.subbar{padding:6px 2px 8px}.prompt-row{padding:8px 10px}.main-grid{grid-template-columns:minmax(128px,.78fr) minmax(0,1.45fr);gap:6px}.panel-head{padding:8px 7px}.panel-head h2{font-size:12px}.panel-head small{font-size:9px}.drawer-content{padding:0 5px 8px;max-height:calc(100vh - 260px);min-height:430px}.drawer-category{padding:5px;margin:5px 0}.category-title{font-size:10px}.drawer-item{gap:2px;padding:2px;min-height:32px}.drag-handle{width:17px;flex-basis:17px;height:24px;font-size:14px}.drawer-word{font-size:calc(11px * var(--scale));padding:4px 5px}.mini-tools button{font-size:8px;padding:2px 3px}.bench-panel{min-height:560px}.bench-work{padding:7px 5px;min-height:355px}.bench-preview{padding:8px}.preview-text{font-size:13px}.bench-toolbar{padding:6px;gap:4px}.bench-toolbar .small-action{font-size:9px;padding:5px}.bench-bottom{gap:5px;padding:8px 6px}.round-action{width:30px;height:30px;flex-basis:30px;font-size:16px}.hint-action{padding:7px 8px;font-size:11px}.check-action{min-height:38px;font-size:13px}.block-bar{gap:3px;padding:2px 3px;min-height:26px}.block-label{font-size:calc(12px * var(--scale))}.block-type{display:none}.block-action{font-size:8px;padding:2px 3px;min-height:18px}.clause-head{gap:3px;min-height:27px}.clause-word{font-size:calc(12px * var(--scale))}.clause-class{font-size:8px;padding:2px 3px}.clause-inner{margin-left:6px;padding:3px 3px 3px 4px}.gap-placeholder{font-size:calc(10px * var(--scale));padding:2px 4px}}
+@media(max-width:390px){.tabs .tab{padding:7px 10px;font-size:12px}.top-button{padding:7px 9px}.selector-row select{max-width:118px;min-width:80px;padding:7px 18px 7px 7px;font-size:11px}.set-label{font-size:11px}.main-grid{grid-template-columns:minmax(120px,.76fr) minmax(0,1.38fr)}.drawer-item{flex-wrap:wrap}.drawer-word{font-size:calc(10px * var(--scale))}.mini-tools{width:100%;padding-left:17px}.mini-tools button{font-size:8px}.block-actions{gap:2px}.block-action{font-size:7px;padding:1px 3px}}
+
+/* --- Scratch-like connected C blocks + fluid pointer drag --- */
+.clause-block{
+  position:relative;isolation:isolate;border:0!important;border-radius:0!important;
+  padding:0!important;margin:7px 0 9px!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible;min-width:0;touch-action:none;
+}
+.clause-block::before{
+  content:"";position:absolute;inset:0;z-index:0;background:var(--edge);
+  clip-path:polygon(0 0,100% 0,100% 31px,17px 31px,17px calc(100% - 20px),100% calc(100% - 20px),100% 100%,0 100%);
+  filter:drop-shadow(0 2px 0 color-mix(in srgb,var(--edge) 55%,transparent));
+}
+.clause-block::after{
+  content:"";position:absolute;inset:3px;z-index:0;background:var(--fill);
+  clip-path:polygon(0 0,100% 0,100% 25px,14px 25px,14px calc(100% - 16px),100% calc(100% - 16px),100% 100%,0 100%);
+  opacity:.98;pointer-events:none;
+}
+.clause-head{
+  position:relative;z-index:1;display:flex;align-items:center;gap:5px;
+  min-height:28px;margin:3px 3px 0;padding:3px 5px 3px 5px;
+  border:0;border-radius:4px 3px 0 0;background:var(--fill);
+}
+.clause-head::before{
+  content:"";position:absolute;left:33px;top:-3px;width:25px;height:7px;
+  background:#fbf6ec;border:2px solid var(--edge);border-top:0;
+  border-radius:0 0 5px 5px;pointer-events:none;
+}
+.clause-heading{position:relative;z-index:1;min-width:60px;flex:0 0 auto}
+.clause-word{font-size:calc(14px * var(--scale));font-weight:950;line-height:1.05}
+.clause-class{font-size:8px;font-weight:850;color:#594e40;line-height:1.1}
+.clause-head .block-actions{position:relative;z-index:1}
+.clause-inner{
+  position:relative;z-index:1;margin:0 3px 0 20px;padding:5px 6px 6px 7px;
+  min-height:37px;border:0;border-radius:0;background:color-mix(in srgb,var(--fill) 34%,#fff);
+}
+.clause-inner .stack-list{min-height:25px;padding:0 1px}
+.clause-inner .insert-slot{width:100%}
+.clause-base{
+  position:relative;z-index:1;height:17px;margin:0 3px 3px;
+  width:auto;background:var(--fill);border:0;border-radius:0 0 4px 4px;
+}
+.clause-base::after{
+  content:"";position:absolute;left:34px;bottom:-6px;width:25px;height:7px;
+  background:var(--edge);border-radius:0 0 5px 5px;
+}
+.clause-block.collapsed>.clause-inner{display:none}
+.clause-block.collapsed>.clause-base{margin-top:0}
+.placed-block,.clause-block,.drawer-item{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.placed-block{cursor:grab}
+.clause-block{cursor:grab}
+.drawer-item{cursor:grab}
+.drag-handle{touch-action:none;cursor:grab;min-width:26px;min-height:28px}
+body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+body.dragging *{user-select:none!important;-webkit-user-select:none!important}
+body.dragging .placed-block,body.dragging .clause-block,body.dragging .drawer-item{cursor:grabbing}
+.insert-slot{transition:height .08s ease,background .08s ease,box-shadow .08s ease}
+body.dragging .insert-slot{height:18px;min-height:18px}
+body.dragging .insert-slot::after{display:flex}
+.insert-slot.active-target{height:27px!important;min-height:27px!important;background:#68bd59!important;box-shadow:0 0 0 3px #68bd5935,0 0 15px #6ac65b88!important;z-index:5}
+.insert-slot.active-target::after{width:25px;height:25px;background:#4d9f42;color:#fff;border:2px solid #397d33;box-shadow:0 0 12px #6bc45a}
+.drag-preview{
+  position:fixed;left:0;top:0;z-index:10001;display:none;pointer-events:none;
+  transform:translate3d(0,0,0);will-change:transform;opacity:.96;
+  filter:drop-shadow(0 7px 13px #2b281c55);contain:layout paint;
+  max-height:78vh;overflow:hidden;padding:2px 4px 8px;
+}
+.drag-preview .insert-slot,.drag-preview .block-actions,.drag-preview .drag-handle,.drag-preview .mini-tools{display:none!important}
+.drag-preview .placed-block,.drag-preview .clause-block{max-width:100%;}
+.drag-preview .placed-block{pointer-events:none}
+.drag-preview .clause-block{pointer-events:none}
+.drag-preview .clause-head::before{display:none}
+.drag-ghost{z-index:10002;transform:translate(13px,16px);white-space:nowrap;max-width:min(280px,72vw);}
+.drawer.drag-over{outline:4px solid #78c66a!important;outline-offset:-5px;background:#edffe9!important;box-shadow:inset 0 0 0 5px #78c66a22}
+@media(max-width:760px){
+  .clause-head{min-height:27px;gap:3px;padding:2px 4px}
+  .clause-inner{margin-left:18px;padding:4px 4px 5px 5px}
+  .clause-base{height:15px}
+  .clause-base::after{left:29px}
+  .drag-preview{max-height:72vh}
+}
+
+/* --- Sakurako fix 2026-12-01: handle-only drag, width overflow, pane scrolling --- */
+/* Drag starts only from the ⠿ handle; touches on block bodies scroll the pane. */
+.placed-block,.clause-block,.drawer-item{touch-action:auto}
+.drag-handle{touch-action:none}
+html,body{overflow-x:hidden}
+.app{width:100%}
+.drawer-content,.bench-work,.modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.block-bar{flex-wrap:wrap}
+.clause-heading{min-width:0}
+.clause-block.widened{margin-right:0}
+.gap-placeholder{width:auto;flex-wrap:wrap}
+.drawer-item{flex-wrap:wrap}
+@media(max-width:760px){
+  .main-grid{align-items:start}
+  .bench-panel{min-height:0}
+  .bench-work{min-height:280px;max-height:calc(100dvh - 345px)}
+  .drawer-content{min-height:0;max-height:calc(100dvh - 305px)}
+  .mini-tools{width:100%;padding-left:24px}
+  .stack-list.root-stack{min-height:240px}
+}
+.drawer-tools button{border:1px solid #52764a;background:#668b5c;color:#fff;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+.create-form label{display:block;font-size:12px;font-weight:800;margin:12px 0 4px}
+.create-form input,.create-form select{width:100%;border:1px solid #d6c5a9;border-radius:9px;padding:9px;background:#fffdf8;font:inherit}
+:root{--conj:#cfd8c2;--conj-edge:#7d9b76}
+.pos-conj{--fill:var(--conj);--edge:var(--conj-edge)}
+.drawer-sub{width:100%;font-size:9px;font-weight:700;color:#6d5c44;padding-left:29px;margin-top:-3px}
+.drawer-word.clause-face{border-left:6px solid var(--edge);border-top:2px solid var(--edge);border-bottom:2px solid var(--edge);border-radius:9px 5px 5px 9px;padding-left:9px;background:color-mix(in srgb,var(--fill) 55%,#fff)}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <nav class="tabs" aria-label="モード切替">
+      <button class="tab active" id="promptTab" type="button">お題</button>
+      <button class="tab" id="freeTab" type="button">自由工作</button>
+    </nav>
+    <div class="selector-row" id="selectorRow">
+      <select id="levelSelect" aria-label="難易度"><option value="beginner">初心者 ▾</option><option value="nitto">日東駒専 ▾</option><option value="march">マーチ ▾</option><option value="kokuritsu">難関国公立 ▾</option><option value="top">最難関国公立 ▾</option></select>
+      <select id="setSelect" aria-label="セット"><option value="03">03 関係詞・主格</option></select>
+    </div>
+    <button class="top-button" id="noteBtn" type="button">ノート</button>
+  </header>
+  <div class="subbar">
+    <label class="size-control">大きさ <input type="range" id="sizeSlider" min="50" max="150" value="72"><span class="size-value" id="sizeValue">72%</span></label>
+    <button class="help-button" id="helpBtn" type="button">？ 使い方</button>
+  </div>
+  <section class="prompt-row" id="promptRow">
+    <div><div class="prompt-tag" id="promptTag">お題 01</div><div class="prompt-ja" id="promptJa">走ることができる少年は親切です。</div><div class="prompt-sub" id="promptSub">主格の関係詞で boy を説明します。</div></div>
+    <div class="progress" id="progress">1/6</div>
+  </section>
+  <main class="main-grid" id="mainGrid">
+    <section class="panel drawer" id="drawerPanel">
+      <div class="panel-head"><h2>引き出し</h2><small id="drawerCaption">このお題で使うブロック</small></div>
+      <div class="drawer-tools hidden" id="freeTools">
+        <input id="freeSearch" type="search" placeholder="ブロックを検索" aria-label="ブロック検索">
+        <select id="freeFilter" aria-label="品詞フィルター"><option value="all">すべて</option><option value="noun">名詞相当</option><option value="verb">動詞</option><option value="adj">形容詞相当</option><option value="adv">副詞系</option><option value="aux">助動詞・be</option><option value="prep">前置詞</option><option value="article">冠詞</option><option value="conj">接続詞</option></select>
+        <button id="createBlockBtn" type="button">＋ ブロックを作成</button>
+      </div>
+      <div class="drawer-content" id="drawerContent"></div>
+      <div class="page-row hidden" id="freePages"><button id="prevPage" type="button">‹ 前へ</button><span id="pageLabel">1 / 1</span><button id="nextPage" type="button">次へ ›</button></div>
+      <div class="drop-hint" id="drawerHint">左端の ⠿ をつかんで、右の＋へドラッグ</div>
+    </section>
+    <section class="panel bench-panel" id="benchPanel">
+      <div class="bench-preview">
+        <div class="preview-top"><span class="preview-title" id="benchTitle">作業台</span><span class="word-count" id="wordCount">0 / 36語</span></div>
+        <div class="preview-text" id="previewText"><div class="empty-diagram"><span>主語</span> ↓ <span>動詞</span></div></div>
+      </div>
+      <div class="bench-toolbar" id="benchToolbar">
+        <button class="small-action copy-action hidden" id="copyPromptBtn" type="button">お題から写す</button>
+        <button class="small-action hidden" id="clearFreeBtn" type="button">自由工作を空にする</button>
+      </div>
+      <div class="bench-work" id="benchWork" aria-label="英文ブロック作業台"><div class="stack-list root-stack" id="rootStack"></div></div>
+      <div class="hint-panel hidden" id="hintPanel"></div>
+      <div class="status-panel hidden" id="statusPanel"></div>
+      <div class="bench-bottom">
+        <button class="round-action" id="undoBtn" type="button" title="元に戻す" aria-label="元に戻す">↶</button>
+        <button class="round-action" id="redoBtn" type="button" title="やり直す" aria-label="やり直す">↷</button>
+        <button class="hint-action" id="hintBtn" type="button">ヒント</button>
+        <button class="check-action" id="checkBtn" type="button">確かめる</button>
+      </div>
+    </section>
+  </main>
+  <section class="result-view" id="resultView">
+    <div class="result-kicker">WORKSHOP COMPLETE</div>
+    <h1>セット修了</h1>
+    <div class="result-subtitle" id="resultSubtitle">初心者・関係詞・主格</div>
+    <p class="result-message" id="resultMessage">6問すべて完成しました。1 / 18セット修了</p>
+    <article class="last-card"><div class="prompt-tag">最後のお題</div><div id="lastJa"></div><strong id="lastEnglish"></strong><p id="lastExplanation"></p></article>
+    <div class="result-actions"><button id="againBtn" type="button">もう一度</button><button id="everyoneBtn" type="button">みんなの結果</button><button class="green" id="resultFreeBtn" type="button">自由工作へ</button></div>
+  </section>
+  <section class="placeholder-level hidden" id="emptyLevel"><h2>このレベルのセットは準備中です</h2><p>セットを追加できるデータ構造にしてあります。現在は初心者「03 関係詞・主格」と、日東駒専／マーチ／難関国公立／最難関国公立の長文セットを収録しています。</p><button class="help-button" id="backBeginner" type="button">初心者に戻る</button></section>
+</div>
+<div class="drag-preview" id="dragPreview" aria-hidden="true"></div><div class="drag-ghost" id="dragGhost"></div><div class="toast hidden" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">使い方</h2><button class="modal-close" id="modalClose" type="button">閉じる</button></div><div id="modalBody"></div></div></div>
+<script>
+'use strict';
+
+// セットを追加するときは LEVELS[level].sets に同じ形式のセットを追加します。
+// question.blocks は引き出し、solution / alternatives は正解となる縦積み構造です。
+const LEVELS = {
+  beginner: {label:'初心者', plannedSets:10, sets:[{
+    id:'03', title:'関係詞・主格', wordLimit:36, questions:[
+      {
+        id:'rel-main-01', ja:'走ることができる少年は親切です。', sub:'主格の関係詞で boy を説明します。',
+        note:'先行詞 boy を who が受け、関係詞節の中では主語の役割をします。',
+        blocks:[
+          {id:'boy',text:'boy',pos:'noun'},{id:'can',text:'can',pos:'aux',modal:true},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'run',text:'run',pos:'verb',verb:true,lemma:'run'},{id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈boy〉',gapIndex:0},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈boy〉',gapIndex:0},{id:'the',text:'the',pos:'article'},{id:'kind',text:'kind',pos:'adj'}
+        ],
+        solution:[{id:'the'},{id:'boy'},{id:'who',children:[{id:'can'},{id:'run'}],gapVisible:true,gapIndex:0},{id:'be',form:'base',person:'is'},{id:'kind'}],
+        alternatives:[[{id:'the'},{id:'boy'},{id:'that',children:[{id:'can'},{id:'run'}],gapVisible:true,gapIndex:0},{id:'be',form:'base',person:'is'},{id:'kind'}]],
+        hints:{focus:'主語の中心は boy です。boy を後ろから説明するまとまりを探しましょう。',think:'「走ることができる」は boy を説明する関係詞節です。who はその節の中で主語になります。',skeleton:'the → boy → who［can → run］ → be（3人称単数） → kind'},
+        explanation:'先行詞は boy です。who は関係詞節 who can run の中で主語の役割をし、「走ることができる少年」という形で boy を後ろから説明します。主節の主語は The boy なので、be 動詞は三人称単数の is にします。'
+      },
+      {
+        id:'rel-main-02', ja:'音楽が好きな犬を飼っています。', sub:'先行詞 dog を、主格の関係詞で説明します。',
+        note:'先行詞 dog を which が受け、関係詞節の主語になります。',
+        blocks:[
+          {id:'I',text:'I',pos:'noun'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'a',text:'a',pos:'article'},
+          {id:'dog',text:'dog',pos:'noun'},{id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈dog〉',gapIndex:0},
+          {id:'like',text:'like',pos:'verb',verb:true,lemma:'like'},{id:'music',text:'music',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈dog〉',gapIndex:0},{id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈dog〉',gapIndex:0},{id:'the',text:'the',pos:'article'}
+        ],
+        solution:[{id:'I'},{id:'have'},{id:'a'},{id:'dog'},{id:'which',children:[{id:'like',person:'third'},{id:'music'}],gapVisible:true,gapIndex:0}],
+        alternatives:[[{id:'I'},{id:'have'},{id:'a'},{id:'dog'},{id:'that',children:[{id:'like',person:'third'},{id:'music'}],gapVisible:true,gapIndex:0}]],
+        hints:{focus:'説明される名詞は dog です。dog の直後に続く説明部分を考えましょう。',think:'「音楽が好き」の主語は dog です。主格の関係詞 which / that を使います。',skeleton:'I → have → a → dog → which［〈dog〉 → like（3人称単数） → music］'},
+        explanation:'先行詞は dog です。which（または that）は関係詞節 which likes music の中で主語の役割をします。先行詞 dog は三人称単数なので、一般動詞 like は likes になります。'
+      },
+      {
+        id:'rel-main-03', ja:'フランス語を話すその先生は親しみやすいです。', sub:'先行詞 teacher を who で説明します。',
+        note:'先行詞 teacher を who が受け、関係詞節内の主語になります。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'teacher',text:'teacher',pos:'noun'},{id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈teacher〉',gapIndex:0},
+          {id:'speak',text:'speak',pos:'verb',verb:true,lemma:'speak'},{id:'French',text:'French',pos:'noun',proper:true},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'friendly',text:'friendly',pos:'adj'},{id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈teacher〉',gapIndex:0},{id:'very',text:'very',pos:'adv'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈teacher〉',gapIndex:0}
+        ],
+        solution:[{id:'the'},{id:'teacher'},{id:'who',children:[{id:'speak',person:'third'},{id:'French'}],gapVisible:true,gapIndex:0},{id:'be',person:'is'},{id:'friendly'}],
+        alternatives:[[{id:'the'},{id:'teacher'},{id:'that',children:[{id:'speak',person:'third'},{id:'French'}],gapVisible:true,gapIndex:0},{id:'be',person:'is'},{id:'friendly'}]],
+        hints:{focus:'先行詞は teacher です。先生が「何をする人か」を続けて説明します。',think:'関係詞節の主語は teacher に当たります。主格の who / that を置き、その後ろに動詞を続けます。',skeleton:'the → teacher → who［〈teacher〉 → speak（3人称単数） → French］ → be（3人称単数） → friendly'},
+        explanation:'先行詞は teacher です。who（または that）は関係詞節 who speaks French の中で主語の役割をします。teacher は三人称単数なので speak は speaks、主節の be 動詞も is になります。'
+      },
+      {
+        id:'rel-main-04', ja:'兄弟が京都に住んでいるその少女は泳げます。', sub:'whose で「その少女の兄弟」という所有関係を表します。',
+        note:'先行詞 girl を whose が受け、関係詞節の中で brother を修飾する所有格です。',
+        blocks:[
+          {id:'brother',text:'brother',pos:'noun'},{id:'girl',text:'girl',pos:'noun'},{id:'Kyoto',text:'Kyoto',pos:'noun',proper:true},
+          {id:'can',text:'can',pos:'aux',modal:true},{id:'live',text:'live',pos:'verb',verb:true,lemma:'live'},{id:'swim',text:'swim',pos:'verb',verb:true,lemma:'swim'},
+          {id:'whose',text:'whose',type:'clause',role:'adj',clauseLabel:'関係詞・所有格',gap:'〈girl の〉',gapIndex:0},{id:'the',text:'the',pos:'article'},{id:'in',text:'in',pos:'prep'}
+        ],
+        solution:[{id:'the'},{id:'girl'},{id:'whose',children:[{id:'brother'},{id:'live',person:'third'},{id:'in'},{id:'Kyoto'}],gapVisible:true,gapIndex:0},{id:'can'},{id:'swim'}],
+        alternatives:[],
+        hints:{focus:'説明される名詞は girl です。「誰の brother か」という所有関係に注目します。',think:'whose は所有格の関係詞です。whose の直後には所有される名詞 brother が来ます。',skeleton:'the → girl → whose［〈girl の〉 → brother → live（3人称単数） → in → Kyoto］ → can → swim'},
+        explanation:'先行詞は girl です。whose は関係詞節内で所有格の役割を果たし、後ろの名詞 brother を「その少女の兄弟」と修飾します。whose 自体が所有を表すため、whose の直後に brother を置きます。brother は三人称単数なので live は lives です。'
+      },
+      {
+        id:'rel-main-05', ja:'机の上にあるその本は私のものです。', sub:'先行詞 book を which で説明します。',
+        note:'先行詞 book を which が受け、関係詞節内の主語になります。',
+        blocks:[
+          {id:'theOuter',text:'the',pos:'article'},{id:'book',text:'book',pos:'noun'},{id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈book〉',gapIndex:0},
+          {id:'beInside',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'on',text:'on',pos:'prep'},{id:'theInner',text:'the',pos:'article'},
+          {id:'desk',text:'desk',pos:'noun'},{id:'beMain',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'mine',text:'mine',pos:'noun'},
+          {id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈book〉',gapIndex:0},{id:'a',text:'a',pos:'article'},{id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈book〉',gapIndex:0}
+        ],
+        solution:[{id:'theOuter'},{id:'book'},{id:'which',children:[{id:'beInside',person:'is'},{id:'on'},{id:'theInner'},{id:'desk'}],gapVisible:true,gapIndex:0},{id:'beMain',person:'is'},{id:'mine'}],
+        alternatives:[[{id:'theOuter'},{id:'book'},{id:'that',children:[{id:'beInside',person:'is'},{id:'on'},{id:'theInner'},{id:'desk'}],gapVisible:true,gapIndex:0},{id:'beMain',person:'is'},{id:'mine'}]],
+        hints:{focus:'先行詞は book です。本が「どこにあるか」を説明するまとまりを作ります。',think:'which は関係詞節の主語です。関係詞節の中は「which is on the desk」の語順になります。',skeleton:'the → book → which［〈book〉 → be（3人称単数） → on → the → desk］ → be（3人称単数） → mine'},
+        explanation:'先行詞は book です。which（または that）は関係詞節の中で主語の役割をし、「机の上にある」という説明を book に加えます。関係詞節内の主語は単数の which = the book なので is、主節でも The book が単数なので is になります。'
+      },
+      {
+        id:'rel-main-06', ja:'ここに住んでいるその少年は、私たちを助けられますか。', sub:'疑問文の中で、先行詞 boy を who で説明します。',
+        note:'先行詞 boy を who が受け、関係詞節内で主語の役割をします。',
+        blocks:[
+          {id:'us',text:'us',pos:'noun'},{id:'boy',text:'boy',pos:'noun'},{id:'can',text:'can',pos:'aux',modal:true},{id:'live',text:'live',pos:'verb',verb:true,lemma:'live'},
+          {id:'help',text:'help',pos:'verb',verb:true,lemma:'help'},{id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈boy〉',gapIndex:0},
+          {id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈boy〉',gapIndex:0},{id:'the',text:'the',pos:'article'},{id:'here',text:'here',pos:'adv'}
+        ],
+        solution:[{id:'can'},{id:'the'},{id:'boy'},{id:'who',children:[{id:'live',person:'third'},{id:'here'}],gapVisible:true,gapIndex:0},{id:'help'},{id:'us'}],
+        alternatives:[[{id:'can'},{id:'the'},{id:'boy'},{id:'that',children:[{id:'live',person:'third'},{id:'here'}],gapVisible:true,gapIndex:0},{id:'help'},{id:'us'}]],
+        hints:{focus:'主節は Can で始まる疑問文です。説明される名詞 boy と、その後ろの関係詞節を見つけましょう。',think:'who は関係詞節の主語です。関係詞節の中では boy に当たる主語が空所になり、live は lives になります。',skeleton:'Can → the → boy → who［〈boy〉 → live（3人称単数） → here］ → help → us'},
+        explanation:'先行詞は boy です。who（または that）は関係詞節 who lives here の中で主語の役割をします。boy は三人称単数なので live は lives です。主節は助動詞 Can を文頭に置いた疑問文で、can の後ろの help は原形です。'
+      }
+    ]
+  }]},
+  nitto: {label:'日東駒専', plannedSets:2, sets:[{
+    id:'01', title:'長文・複合構文', wordLimit:60, questions:[
+      {
+        id:'nitto-01', ja:'私が昨日図書館で会った学生は、来月カナダに留学します。', sub:'目的格の関係詞で student を説明します。',
+        note:'関係詞節の中で meet の目的語が空所になります。目的格は省略もできます。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'student',text:'student',pos:'noun'},{id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈student〉',gapIndex:2},
+          {id:'I',text:'I',pos:'noun'},{id:'meet',text:'meet',pos:'verb',verb:true,lemma:'meet'},{id:'at',text:'at',pos:'prep'},{id:'the2',text:'the',pos:'article'},
+          {id:'library',text:'library',pos:'noun'},{id:'yesterday',text:'yesterday',pos:'adv'},{id:'will',text:'will',pos:'aux',modal:true},{id:'study',text:'study',pos:'verb',verb:true,lemma:'study'},
+          {id:'in',text:'in',pos:'prep'},{id:'Canada',text:'Canada',pos:'noun',proper:true},{id:'next',text:'next',pos:'adj'},{id:'month',text:'month',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈student〉',gapIndex:2},{id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈student〉',gapIndex:0},{id:'school',text:'school',pos:'noun'},{id:'last',text:'last',pos:'adj'}
+        ],
+        solution:[{id:'the'},{id:'student'},{id:'who',children:[{id:'I'},{id:'meet',form:'past'},{id:'at'},{id:'the2'},{id:'library'},{id:'yesterday'}],gapVisible:true,gapIndex:2},{id:'will'},{id:'study'},{id:'in'},{id:'Canada'},{id:'next'},{id:'month'}],
+        alternatives:[
+          [{id:'the'},{id:'student'},{id:'that',children:[{id:'I'},{id:'meet',form:'past'},{id:'at'},{id:'the2'},{id:'library'},{id:'yesterday'}],gapVisible:true,gapIndex:2},{id:'will'},{id:'study'},{id:'in'},{id:'Canada'},{id:'next'},{id:'month'}],
+          [{id:'the'},{id:'student'},{id:'I'},{id:'meet',form:'past'},{id:'at'},{id:'the2'},{id:'library'},{id:'yesterday'},{id:'will'},{id:'study'},{id:'in'},{id:'Canada'},{id:'next'},{id:'month'}]
+        ],
+        hints:{focus:'説明される名詞は student です。「私が昨日図書館で会った」が student を説明します。',think:'関係詞節の中では student が meet の目的語になります。目的格の who / that を置き、空所は meet の後ろです。省略して節なしで続ける形も正解です。',skeleton:'the → student → who［I → meet（過去） → 〈student〉 → at → the → library → yesterday］ → will → study → in → Canada → next → month'},
+        explanation:'先行詞は student です。関係詞節 who I met at the library yesterday の中で、who は meet の目的語（目的格）です。目的格の関係代名詞は that でもよく、省略もできます。meet の過去形は met です。'
+      },
+      {
+        id:'nitto-02', ja:'彼は、先生に薦められた本を読んだあと、その感想を友達に話しました。', sub:'「〜したあと」の時間の節と、名詞節 what を組み合わせます。',
+        note:'after の節の中に関係詞節、主節の about の後ろに名詞節 what が入る二重構造です。',
+        blocks:[
+          {id:'after',text:'after',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'heA',text:'he',pos:'noun'},{id:'read',text:'read',pos:'verb',verb:true,lemma:'read'},
+          {id:'the',text:'the',pos:'article'},{id:'book',text:'book',pos:'noun'},{id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈book〉',gapIndex:3},
+          {id:'his',text:'his',pos:'noun'},{id:'teacher',text:'teacher',pos:'noun'},{id:'recommend',text:'recommend',pos:'verb',verb:true,lemma:'recommend'},
+          {id:'he',text:'he',pos:'noun'},{id:'talk',text:'talk',pos:'verb',verb:true,lemma:'talk'},{id:'to',text:'to',pos:'prep'},{id:'his2',text:'his',pos:'noun'},
+          {id:'friend',text:'friend',pos:'noun'},{id:'about',text:'about',pos:'prep'},{id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:2},
+          {id:'heW',text:'he',pos:'noun'},{id:'think',text:'think',pos:'verb',verb:true,lemma:'think'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈book〉',gapIndex:3},{id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'after',children:[{id:'heA'},{id:'read',form:'past'},{id:'the'},{id:'book'},{id:'that',children:[{id:'his'},{id:'teacher'},{id:'recommend',form:'past'}],gapVisible:true,gapIndex:3}]},{id:'he'},{id:'talk',form:'past'},{id:'to'},{id:'his2'},{id:'friend'},{id:'about'},{id:'what',children:[{id:'heW'},{id:'think',form:'past'}],gapVisible:true,gapIndex:2}],
+        alternatives:[
+          [{id:'after',children:[{id:'heA'},{id:'read',form:'past'},{id:'the'},{id:'book'},{id:'which',children:[{id:'his'},{id:'teacher'},{id:'recommend',form:'past'}],gapVisible:true,gapIndex:3}]},{id:'he'},{id:'talk',form:'past'},{id:'to'},{id:'his2'},{id:'friend'},{id:'about'},{id:'what',children:[{id:'heW'},{id:'think',form:'past'}],gapVisible:true,gapIndex:2}]
+        ],
+        hints:{focus:'骨格は「After 〜, he talked to 〜 about 〜.」です。After の節の中に本を説明する関係詞節、about の後ろに「彼が思ったこと」の名詞節が入ります。',think:'that は book を説明する目的格、what は「〜ということ」の名詞節で、think の目的語が空所です。read と think の過去形に注意。',skeleton:'after［he → read（過去） → the → book → that［his → teacher → recommend（過去） → 〈book〉］］ → he → talk（過去） → to → his → friend → about → what［he → think（過去） → 〈こと〉］'},
+        explanation:'after の時間の節の中に、book を説明する関係詞節 that his teacher recommended が入っています。about の後ろの what he thought は「彼が思ったこと」という名詞節で、what は think の目的語です。read の過去形は read（綴り同じ）、think の過去形は thought です。'
+      },
+      {
+        id:'nitto-03', ja:'雨が降っていたので、私たちは駅の近くの喫茶店で雨がやむのを待ちました。', sub:'理由の節 because と時間の節 until を使います。',
+        note:'「was raining」は be の過去形＋現在分詞の過去進行形です。',
+        blocks:[
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'},{id:'it',text:'it',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'rain',text:'rain',pos:'verb',verb:true,lemma:'rain'},{id:'we',text:'we',pos:'noun'},{id:'wait',text:'wait',pos:'verb',verb:true,lemma:'wait'},
+          {id:'at',text:'at',pos:'prep'},{id:'a',text:'a',pos:'article'},{id:'cafe',text:'cafe',pos:'noun'},{id:'near',text:'near',pos:'prep'},
+          {id:'the',text:'the',pos:'article'},{id:'station',text:'station',pos:'noun'},{id:'until',text:'until',type:'clause',role:'adv',clauseLabel:'時間の節'},
+          {id:'the2',text:'the',pos:'article'},{id:'rainN',text:'rain',pos:'noun'},{id:'stop',text:'stop',pos:'verb',verb:true,lemma:'stop'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'}
+        ],
+        solution:[{id:'because',children:[{id:'it'},{id:'be',form:'past'},{id:'rain',form:'participle'}]},{id:'we'},{id:'wait',form:'past'},{id:'at'},{id:'a'},{id:'cafe'},{id:'near'},{id:'the'},{id:'station'},{id:'until',children:[{id:'the2'},{id:'rainN'},{id:'stop',form:'past'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「Because 〜, we waited at 〜 until 〜.」です。理由と「〜までずっと待った」の2つの節を置きます。',think:'「雨が降っていた」は過去進行形 was raining。until の節は「雨がやむまで」で、stop の過去形は stopped です。',skeleton:'because［it → be（過去） → rain（現在分詞）］ → we → wait（過去） → at → a → cafe → near → the → station → until［the → rain → stop（過去）］'},
+        explanation:'because の節は過去進行形 it was raining です。until the rain stopped は「雨がやむまで」という時間の節で、主節の waited と組み合わさります。stop の過去形は語尾を重ねて stopped になります。'
+      },
+      {
+        id:'nitto-04', ja:'彼女は、将来医者になるという夢を叶えるために、毎日一生懸命勉強しています。', sub:'目的の不定詞の中に、同格の名詞節 that を入れます。',
+        note:'「夢＝将来医者になること」という同格の that 節には空所がありません。',
+        blocks:[
+          {id:'she',text:'she',pos:'noun'},{id:'study',text:'study',pos:'verb',verb:true,lemma:'study'},{id:'hard',text:'hard',pos:'adv'},
+          {id:'every',text:'every',pos:'adj'},{id:'day',text:'day',pos:'noun'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞・目的'},
+          {id:'realize',text:'realize',pos:'verb',verb:true,lemma:'realize'},{id:'her',text:'her',pos:'noun'},{id:'dream',text:'dream',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・同格'},{id:'she2',text:'she',pos:'noun'},{id:'will',text:'will',pos:'aux',modal:true},
+          {id:'become',text:'become',pos:'verb',verb:true,lemma:'become'},{id:'a',text:'a',pos:'article'},{id:'doctor',text:'doctor',pos:'noun'},
+          {id:'in',text:'in',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'future',text:'future',pos:'noun'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈dream〉',gapIndex:0},{id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節'}
+        ],
+        solution:[{id:'she'},{id:'study',person:'third'},{id:'hard'},{id:'every'},{id:'day'},{id:'to',children:[{id:'realize'},{id:'her'},{id:'dream'},{id:'that',children:[{id:'she2'},{id:'will'},{id:'become'},{id:'a'},{id:'doctor'},{id:'in'},{id:'the'},{id:'future'}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「She studies hard every day to 〜.」です。to の不定詞の中に dream があり、その dream の内容を that 節で説明します。',think:'「〜という夢」の that は同格の名詞節で、中に空所はできません。study は三人称単数で studies です。',skeleton:'she → study（3人称単数） → hard → every → day → to［realize → her → dream → that［she → will → become → a → doctor → in → the → future］］'},
+        explanation:'目的の不定詞 to realize her dream の中に、dream の内容を説明する同格の名詞節 that she will become a doctor in the future が入っています。同格の that 節には空所がありません。主語 she が三人称単数なので study は studies になります。'
+      },
+      {
+        id:'nitto-05', ja:'この橋は50年以上も前に完成しましたが、今でも多くの人々に利用されています。', sub:'受動態を2つ並べ、接続詞 but でつなぎます。',
+        note:'「was completed」と「is used」の受動態（be＋過去分詞）がポイントです。',
+        blocks:[
+          {id:'this',text:'this',pos:'adj'},{id:'bridge',text:'bridge',pos:'noun'},{id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'complete',text:'complete',pos:'verb',verb:true,lemma:'complete'},{id:'more',text:'more',pos:'adv'},{id:'than',text:'than',pos:'prep'},
+          {id:'fifty',text:'fifty',pos:'noun'},{id:'years',text:'years',pos:'noun'},{id:'ago',text:'ago',pos:'adv'},{id:'but',text:'but',pos:'conj'},
+          {id:'it',text:'it',pos:'noun'},{id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'still',text:'still',pos:'adv'},
+          {id:'use',text:'use',pos:'verb',verb:true,lemma:'use'},{id:'by',text:'by',pos:'prep'},{id:'many',text:'many',pos:'adj'},{id:'people',text:'people',pos:'noun'},
+          {id:'and',text:'and',pos:'conj'}
+        ],
+        solution:[{id:'this'},{id:'bridge'},{id:'be1',form:'past'},{id:'complete',form:'pp'},{id:'more'},{id:'than'},{id:'fifty'},{id:'years'},{id:'ago'},{id:'but'},{id:'it'},{id:'be2',person:'is'},{id:'still'},{id:'use',form:'pp'},{id:'by'},{id:'many'},{id:'people'}],
+        alternatives:[],
+        hints:{focus:'前半は過去の受動態、後半は現在の受動態です。逆接の but でつなぎます。',think:'受動態は be＋過去分詞。前半は was completed、後半は it is still used by 〜 です。',skeleton:'this → bridge → be（過去） → complete（過去分詞） → more → than → fifty → years → ago → but → it → be（is） → still → use（過去分詞） → by → many → people'},
+        explanation:'前半は was completed（過去の受動態）、後半は is used（現在の受動態）です。more than fifty years ago は「50年以上前」という時の表現で、2つの文は逆接の接続詞 but でつながれています。'
+      },
+      {
+        id:'nitto-06', ja:'彼がその知らせを聞いて驚いたのは、当然のことでした。', sub:'It 〜 that の形で、名詞節 that を後ろに置きます。',
+        note:'形式主語 it を使い、真主語の that 節を後ろに置く構文です。',
+        blocks:[
+          {id:'it',text:'it',pos:'noun'},{id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'natural',text:'natural',pos:'adj'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'he',text:'he',pos:'noun'},{id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'surprised',text:'surprised',pos:'adj'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'hear',text:'hear',pos:'verb',verb:true,lemma:'hear'},{id:'the',text:'the',pos:'article'},{id:'news',text:'news',pos:'noun'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'so',text:'so',pos:'adv'}
+        ],
+        solution:[{id:'it'},{id:'be1',form:'past'},{id:'natural'},{id:'that',children:[{id:'he'},{id:'be2',form:'past'},{id:'surprised'},{id:'to',children:[{id:'hear'},{id:'the'},{id:'news'}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「It was natural that 〜.」です。that 節の中に「聞いて驚いた」の不定詞が入ります。',think:'that 節の中は he was surprised to hear the news の語順です。どちらの be も過去形にします。',skeleton:'it → be（過去） → natural → that［he → be（過去） → surprised → to［hear → the → news］］'},
+        explanation:'形式主語 it を置き、内容は後ろの名詞節 that he was surprised to hear the news で表す構文です。that 節の中では、感情の原因を表す不定詞 to hear the news が surprised に続きます。'
+      }
+    ]
+  },{
+    id:'02', title:'文法テーマ', wordLimit:70, questions:[
+      {
+        id:'nitto2-01', ja:'その事故は、運転手の不注意によって引き起こされたに違いありません。', sub:'助動詞 must＋完了形の受動態で「〜したに違いない」を表します。',
+        note:'must have been caused は「引き起こされたに違いない」という推量の受動態です。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'accident',text:'accident',pos:'noun'},{id:'must',text:'must',pos:'aux',modal:true},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'cause',text:'cause',pos:'verb',verb:true,lemma:'cause'},{id:'by',text:'by',pos:'prep'},{id:'the2',text:'the',pos:'article'},
+          {id:'carelessness',text:'carelessness',pos:'noun'},{id:'of',text:'of',pos:'prep'},{id:'the3',text:'the',pos:'article'},{id:'driver',text:'driver',pos:'noun'},
+          {id:'may',text:'may',pos:'aux',modal:true},{id:'can',text:'can',pos:'aux',modal:true}
+        ],
+        solution:[{id:'the'},{id:'accident'},{id:'must'},{id:'have'},{id:'be',form:'pp'},{id:'cause',form:'pp'},{id:'by'},{id:'the2'},{id:'carelessness'},{id:'of'},{id:'the3'},{id:'driver'}],
+        alternatives:[],
+        hints:{focus:'骨格は「The accident must have been 〜.」です。事故が主語なので受動態になります。',think:'「〜したに違いない」は must have＋過去分詞。受動態なので been caused と、be の過去分詞 been を挟みます。',skeleton:'the → accident → must → have → be（過去分詞） → cause（過去分詞） → by → the → carelessness → of → the → driver'},
+        explanation:'must have been caused は「引き起こされたに違いない」という、過去の出来事への強い推量を表す受動態です。must の後ろに have been＋過去分詞を続けます。'
+      },
+      {
+        id:'nitto2-02', ja:'彼は見かけほど若くはありませんが、誰よりもエネルギッシュです。', sub:'比較の as 〜 as と、than の比較級を組み合わせます。',
+        note:'「not as 〜 as」は「〜ほど…ない」、「more 〜 than」は比較級です。',
+        blocks:[
+          {id:'he',text:'he',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'not',text:'not',pos:'adv'},
+          {id:'as1',text:'as',pos:'adv'},{id:'young',text:'young',pos:'adj'},{id:'as2',text:'as',pos:'conj'},
+          {id:'he2',text:'he',pos:'noun'},{id:'look',text:'look',pos:'verb',verb:true,lemma:'look'},
+          {id:'but',text:'but',pos:'conj'},{id:'he3',text:'he',pos:'noun'},{id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'more',text:'more',pos:'adv'},{id:'energetic',text:'energetic',pos:'adj'},{id:'than',text:'than',pos:'prep'},
+          {id:'anyone',text:'anyone',pos:'noun'},{id:'else',text:'else',pos:'adv'},{id:'very',text:'very',pos:'adv'}
+        ],
+        solution:[{id:'he'},{id:'be',person:'is'},{id:'not'},{id:'as1'},{id:'young'},{id:'as2'},{id:'he2'},{id:'look',person:'third'},{id:'but'},{id:'he3'},{id:'be2',person:'is'},{id:'more'},{id:'energetic'},{id:'than'},{id:'anyone'},{id:'else'}],
+        alternatives:[],
+        hints:{focus:'前半は「見かけほど若くない」、後半は「誰よりもエネルギッシュ」で、but でつなぎます。',think:'not as young as he looks が前半の骨格です。look は三人称単数で looks。後半は more energetic than anyone else です。',skeleton:'he → be（is） → not → as → young → as → he → look（3人称単数） → but → he → be（is） → more → energetic → than → anyone → else'},
+        explanation:'not as young as 〜 は「〜ほど若くない」という否定の同等比較、more energetic than anyone else は「誰よりもエネルギッシュ」という比較級です。同じ he や be が複数回出てきますが、どれを使っても同じ文になります。'
+      },
+      {
+        id:'nitto2-03', ja:'その新しい規則に、全ての生徒が賛成したわけではなく、中には強く反対する者もいました。', sub:'部分否定「Not all 〜」を使います。',
+        note:'Not all the students 〜 は「全員が〜というわけではない」という部分否定です。',
+        blocks:[
+          {id:'not',text:'not',pos:'adv'},{id:'all',text:'all',pos:'adj'},{id:'the',text:'the',pos:'article'},{id:'students',text:'students',pos:'noun'},
+          {id:'agree',text:'agree',pos:'verb',verb:true,lemma:'agree'},{id:'with',text:'with',pos:'prep'},{id:'the2',text:'the',pos:'article'},
+          {id:'new',text:'new',pos:'adj'},{id:'rule',text:'rule',pos:'noun'},{id:'and',text:'and',pos:'conj'},
+          {id:'some',text:'some',pos:'noun'},{id:'of',text:'of',pos:'prep'},{id:'them',text:'them',pos:'noun'},
+          {id:'strongly',text:'strongly',pos:'adv'},{id:'oppose',text:'oppose',pos:'verb',verb:true,lemma:'oppose'},{id:'it',text:'it',pos:'noun'},
+          {id:'but',text:'but',pos:'conj'}
+        ],
+        solution:[{id:'not'},{id:'all'},{id:'the'},{id:'students'},{id:'agree',form:'past'},{id:'with'},{id:'the2'},{id:'new'},{id:'rule'},{id:'and'},{id:'some'},{id:'of'},{id:'them'},{id:'strongly'},{id:'oppose',form:'past'},{id:'it'}],
+        alternatives:[],
+        hints:{focus:'文頭の Not all 〜 が部分否定です。「全員が賛成したわけではない」と読みます。',think:'agree with 〜 で「〜に賛成する」。後半は some of them strongly opposed it と続け、どちらも過去形にします。',skeleton:'not → all → the → students → agree（過去） → with → the → new → rule → and → some → of → them → strongly → oppose（過去） → it'},
+        explanation:'Not all the students agreed 〜 は「生徒全員が賛成したわけではない」という部分否定です。後半の some of them は「中には〜する者もいた」という意味を表します。'
+      },
+      {
+        id:'nitto2-04', ja:'彼は何度も試したあげく、その問題を一人で解決するのは不可能だと分かりました。', sub:'形式目的語 it＋不定詞「find it 〜 to …」を使います。',
+        note:'find it impossible to 〜 は「〜するのは不可能だと分かる」という構文です。',
+        blocks:[
+          {id:'after',text:'after',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'heA',text:'he',pos:'noun'},{id:'try',text:'try',pos:'verb',verb:true,lemma:'try'},
+          {id:'many',text:'many',pos:'adj'},{id:'times',text:'times',pos:'noun'},
+          {id:'he',text:'he',pos:'noun'},{id:'find',text:'find',pos:'verb',verb:true,lemma:'find'},{id:'it',text:'it',pos:'noun'},
+          {id:'impossible',text:'impossible',pos:'adj'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'solve',text:'solve',pos:'verb',verb:true,lemma:'solve'},{id:'the',text:'the',pos:'article'},{id:'problem',text:'problem',pos:'noun'},
+          {id:'by',text:'by',pos:'prep'},{id:'himself',text:'himself',pos:'noun'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'after',children:[{id:'heA'},{id:'try',form:'past'},{id:'many'},{id:'times'}]},{id:'he'},{id:'find',form:'past'},{id:'it'},{id:'impossible'},{id:'to',children:[{id:'solve'},{id:'the'},{id:'problem'}]},{id:'by'},{id:'himself'}],
+        alternatives:[],
+        hints:{focus:'骨格は「he found it impossible to 〜.」です。it は形式目的語で、本当の目的語は後ろの不定詞です。',think:'find の過去形は found です。to の中は solve the problem、その後ろに by himself（一人で）を置きます。',skeleton:'after［he → try（過去） → many → times］ → he → find（過去） → it → impossible → to［solve → the → problem］ → by → himself'},
+        explanation:'found it impossible to solve the problem は「その問題を解決するのは不可能だと分かった」という形式目的語の構文です。find の過去形は found です。'
+      },
+      {
+        id:'nitto2-05', ja:'私の父は、若い頃に画家になりたかったのですが、今は教師をしています。', sub:'非制限用法の関係詞節を、文の途中に挿入します。',
+        note:'who の節が父を補足説明します。その中にも when の節が入ります。',
+        blocks:[
+          {id:'my',text:'my',pos:'noun'},{id:'father',text:'father',pos:'noun'},
+          {id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格（非制限）',gap:'〈father〉',gapIndex:0},
+          {id:'want',text:'want',pos:'verb',verb:true,lemma:'want'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'beIn',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'a',text:'a',pos:'article'},{id:'painter',text:'painter',pos:'noun'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'he',text:'he',pos:'noun'},{id:'beW',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'young',text:'young',pos:'adj'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'now',text:'now',pos:'adv'},{id:'a2',text:'a',pos:'article'},{id:'teacher',text:'teacher',pos:'noun'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈father〉',gapIndex:0}
+        ],
+        solution:[{id:'my'},{id:'father'},{id:'who',children:[{id:'want',form:'past'},{id:'to',children:[{id:'beIn'},{id:'a'},{id:'painter'}]},{id:'when',children:[{id:'he'},{id:'beW',form:'past'},{id:'young'}]}],gapVisible:true,gapIndex:0},{id:'be',person:'is'},{id:'now'},{id:'a2'},{id:'teacher'}],
+        alternatives:[],
+        hints:{focus:'主節は「My father is now a teacher.」です。その途中に、父を説明する who の節が入ります。',think:'who の節の中は wanted to be a painter when he was young の語順です。to の中の be は原形のままです。',skeleton:'my → father → who［〈father〉 → want（過去） → to［be → a → painter］ → when［he → be（過去） → young］］ → be（is） → now → a → teacher'},
+        explanation:'who wanted to be a painter when he was young は、父を補足説明する非制限用法の関係詞節です。主節は My father is now a teacher で、節が文の途中に挿入されています。'
+      },
+      {
+        id:'nitto2-06', ja:'もっと早く出発していれば、終電に間に合ったのに。', sub:'仮定法過去完了「If 〜 had … , … could have …」を使います。',
+        note:'過去の事実に反する仮定は、if 節が had＋過去分詞、主節が could have＋過去分詞です。',
+        blocks:[
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・仮定法'},{id:'we',text:'we',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'leave',text:'leave',pos:'verb',verb:true,lemma:'leave'},{id:'earlier',text:'earlier',pos:'adv'},
+          {id:'we2',text:'we',pos:'noun'},{id:'could',text:'could',pos:'aux',modal:true},{id:'have2',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'catch',text:'catch',pos:'verb',verb:true,lemma:'catch'},{id:'the',text:'the',pos:'article'},{id:'last',text:'last',pos:'adj'},{id:'train',text:'train',pos:'noun'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'}
+        ],
+        solution:[{id:'if',children:[{id:'we'},{id:'have',form:'past'},{id:'leave',form:'pp'},{id:'earlier'}]},{id:'we2'},{id:'could'},{id:'have2'},{id:'catch',form:'pp'},{id:'the'},{id:'last'},{id:'train'}],
+        alternatives:[],
+        hints:{focus:'過去の後悔を表す仮定法過去完了です。if 節と主節で形が違います。',think:'if 節は had left（have の過去形＋leave の過去分詞 left）。主節は could have caught（catch の過去分詞 caught）です。',skeleton:'if［we → have（過去） → leave（過去分詞） → earlier］ → we → could → have → catch（過去分詞） → the → last → train'},
+        explanation:'If we had left earlier, we could have caught the last train. は仮定法過去完了で、過去の事実（早く出発しなかった）への後悔を表します。leave の過去分詞は left、catch の過去分詞は caught です。'
+      }
+    ]
+  }]},
+  march: {label:'マーチ', plannedSets:2, sets:[{
+    id:'01', title:'長文・複合構文', wordLimit:70, questions:[
+      {
+        id:'march-01', ja:'私たちの学校に新しい体育館が建てられるという知らせは、生徒たちを大いに喜ばせました。', sub:'同格の名詞節 that の中に受動態を入れます。',
+        note:'that 節の中は would be constructed の受動態です。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'news',text:'news',pos:'noun'},{id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・同格'},
+          {id:'a',text:'a',pos:'article'},{id:'new',text:'new',pos:'adj'},{id:'gymnasium',text:'gymnasium',pos:'noun'},{id:'would',text:'would',pos:'aux',modal:true},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'construct',text:'construct',pos:'verb',verb:true,lemma:'construct'},
+          {id:'in',text:'in',pos:'prep'},{id:'our',text:'our',pos:'noun'},{id:'school',text:'school',pos:'noun'},
+          {id:'make',text:'make',pos:'verb',verb:true,lemma:'make'},{id:'the2',text:'the',pos:'article'},{id:'students',text:'students',pos:'noun'},
+          {id:'very',text:'very',pos:'adv'},{id:'happy',text:'happy',pos:'adj'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈news〉',gapIndex:0},{id:'will',text:'will',pos:'aux',modal:true}
+        ],
+        solution:[{id:'the'},{id:'news'},{id:'that',children:[{id:'a'},{id:'new'},{id:'gymnasium'},{id:'would'},{id:'be'},{id:'construct',form:'pp'},{id:'in'},{id:'our'},{id:'school'}]},{id:'make',form:'past'},{id:'the2'},{id:'students'},{id:'very'},{id:'happy'}],
+        alternatives:[],
+        hints:{focus:'主語は The news that 〜 という大きなまとまりです。that 節は news の内容そのものです。',think:'that 節の中は受動態 would be constructed。主節の動詞は make の過去形 made です。',skeleton:'the → news → that［a → new → gymnasium → would → be → construct（過去分詞） → in → our → school］ → make（過去） → the → students → very → happy'},
+        explanation:'news の内容を説明する同格の名詞節 that a new gymnasium would be constructed in our school が主語に入っています。中は would be＋過去分詞の受動態です。主節の動詞は make の過去形 made で、「生徒たちを大いに喜ばせた」となります。'
+      },
+      {
+        id:'march-02', ja:'彼がなぜ約束を守らなかったのか、誰にも分かりませんでした。', sub:'名詞節 why の中に不定詞を入れます。',
+        note:'「why he failed to keep 〜」が know の目的語になる名詞節です。',
+        blocks:[
+          {id:'nobody',text:'nobody',pos:'noun'},{id:'know',text:'know',pos:'verb',verb:true,lemma:'know'},
+          {id:'why',text:'why',type:'clause',role:'noun',clauseLabel:'名詞節・疑問詞'},{id:'he',text:'he',pos:'noun'},
+          {id:'fail',text:'fail',pos:'verb',verb:true,lemma:'fail'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'keep',text:'keep',pos:'verb',verb:true,lemma:'keep'},{id:'his',text:'his',pos:'noun'},{id:'promise',text:'promise',pos:'noun'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'nobody'},{id:'know',form:'past'},{id:'why',children:[{id:'he'},{id:'fail',form:'past'},{id:'to',children:[{id:'keep'},{id:'his'},{id:'promise'}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「Nobody knew why 〜.」です。why の節が knew の目的語です。',think:'名詞節の中は肯定文の語順です。「守らなかった」は fail to keep（〜しそこなう）で表し、fail は過去形にします。',skeleton:'nobody → know（過去） → why［he → fail（過去） → to［keep → his → promise］］'},
+        explanation:'why he failed to keep his promise は「彼がなぜ約束を守らなかったのか」という名詞節で、knew の目的語になっています。名詞節の中は疑問文ではなく肯定文の語順です。know の過去形は knew です。'
+      },
+      {
+        id:'march-03', ja:'環境を守ることが大切だと今では誰もが考えるようになったのは、最近のことです。', sub:'強調構文 It is 〜 that の中に、動名詞主語の名詞節を入れます。',
+        note:'that 節の中にさらに that 節、その主語が動名詞句という三重構造です。',
+        blocks:[
+          {id:'it',text:'it',pos:'noun'},{id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'only',text:'only',pos:'adv'},{id:'recently',text:'recently',pos:'adv'},
+          {id:'that1',text:'that',type:'clause',role:'noun',clauseLabel:'強調構文・that'},{id:'everyone',text:'everyone',pos:'noun'},{id:'now',text:'now',pos:'adv'},
+          {id:'think',text:'think',pos:'verb',verb:true,lemma:'think'},{id:'that2',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},
+          {id:'gerund',text:'動名詞',type:'clause',role:'noun',clauseLabel:'動名詞句'},{id:'protect',text:'protect',pos:'verb',verb:true,lemma:'protect'},
+          {id:'the',text:'the',pos:'article'},{id:'environment',text:'environment',pos:'noun'},{id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'important',text:'important',pos:'adj'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'it'},{id:'be1',person:'is'},{id:'only'},{id:'recently'},{id:'that1',children:[{id:'everyone'},{id:'now'},{id:'think',person:'third'},{id:'that2',children:[{id:'gerund',children:[{id:'protect',form:'gerund'},{id:'the'},{id:'environment'}]},{id:'be2',person:'is'},{id:'important'}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は強調構文「It is only recently that 〜.」です。that の中身が本当の内容です。',think:'内側の that 節では「環境を守ること」が主語なので、動名詞句を先頭に置き、動詞は is にします。think は三人称単数で thinks です。',skeleton:'it → be（is） → only → recently → that［everyone → now → think（3人称単数） → that［動名詞［protect（動名詞） → the → environment］ → be（is） → important］］'},
+        explanation:'It is only recently that 〜 は「〜なのは最近のことだ」という強調構文です。内側の名詞節 that protecting the environment is important では、動名詞句 protecting the environment が主語になっています。動名詞句は単数扱いなので動詞は is です。'
+      },
+      {
+        id:'march-04', ja:'彼がその仕事を引き受けた理由は、自分の能力を試したかったからです。', sub:'関係副詞 why と、表語の名詞節 that を組み合わせます。',
+        note:'the reason why 〜 は理由を表す関係副詞の節、was の後ろは名詞節 that です。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'reason',text:'reason',pos:'noun'},{id:'why',text:'why',type:'clause',role:'adj',clauseLabel:'関係副詞・理由',gap:'〈reason〉',gapIndex:0},
+          {id:'he',text:'he',pos:'noun'},{id:'accept',text:'accept',pos:'verb',verb:true,lemma:'accept'},{id:'the2',text:'the',pos:'article'},{id:'job',text:'job',pos:'noun'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},
+          {id:'he2',text:'he',pos:'noun'},{id:'want',text:'want',pos:'verb',verb:true,lemma:'want'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'try',text:'try',pos:'verb',verb:true,lemma:'try'},{id:'his',text:'his',pos:'noun'},{id:'own',text:'own',pos:'adj'},{id:'ability',text:'ability',pos:'noun'},
+          {id:'thatR',text:'that',type:'clause',role:'adj',clauseLabel:'関係副詞・理由',gap:'〈reason〉',gapIndex:0},{id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'the'},{id:'reason'},{id:'why',children:[{id:'he'},{id:'accept',form:'past'},{id:'the2'},{id:'job'}],gapVisible:true,gapIndex:0},{id:'be',form:'past'},{id:'that',children:[{id:'he2'},{id:'want',form:'past'},{id:'to',children:[{id:'try'},{id:'his'},{id:'own'},{id:'ability'}]}]}],
+        alternatives:[
+          [{id:'the'},{id:'reason'},{id:'thatR',children:[{id:'he'},{id:'accept',form:'past'},{id:'the2'},{id:'job'}],gapVisible:true,gapIndex:0},{id:'be',form:'past'},{id:'that',children:[{id:'he2'},{id:'want',form:'past'},{id:'to',children:[{id:'try'},{id:'his'},{id:'own'},{id:'ability'}]}]}]
+        ],
+        hints:{focus:'骨格は「The reason why 〜 was that 〜.」です。reason の説明と、was の後の内容を分けて考えます。',think:'why は理由の関係副詞で、空所は節の先頭です。was の後ろの that は名詞節で、その中に to try 〜 の不定詞が入ります。',skeleton:'the → reason → why［〈reason〉 → he → accept（過去） → the → job］ → be（過去） → that［he → want（過去） → to［try → his → own → ability］］'},
+        explanation:'the reason why he accepted the job は理由を表す関係副詞の節です。was の後ろの that he wanted to try his own ability は「〜ということ」という名詞節（表語）です。理由の節は that で置き換えることもできます。'
+      },
+      {
+        id:'march-05', ja:'雨が降り続いているにもかかわらず、彼らは試合を続けることに決めました。', sub:'譲歩の節 although の中に進行形を入れます。',
+        note:'「keeps raining」は「降り続ける」を表す進行形の表現です。',
+        blocks:[
+          {id:'although',text:'although',type:'clause',role:'adv',clauseLabel:'譲歩の節'},{id:'it',text:'it',pos:'noun'},
+          {id:'keep',text:'keep',pos:'verb',verb:true,lemma:'keep'},{id:'rain',text:'rain',pos:'verb',verb:true,lemma:'rain'},
+          {id:'they',text:'they',pos:'noun'},{id:'decide',text:'decide',pos:'verb',verb:true,lemma:'decide'},
+          {id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},{id:'continue',text:'continue',pos:'verb',verb:true,lemma:'continue'},
+          {id:'the',text:'the',pos:'article'},{id:'game',text:'game',pos:'noun'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'},{id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節'}
+        ],
+        solution:[{id:'although',children:[{id:'it'},{id:'keep',person:'third'},{id:'rain',form:'participle'}]},{id:'they'},{id:'decide',form:'past'},{id:'to',children:[{id:'continue'},{id:'the'},{id:'game'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「Although 〜, they decided to 〜.」です。「にもかかわらず」は although です。',think:'although の節は it keeps raining（降り続ける）。keep は三人称単数で keeps、rain は現在分詞です。decide は過去形です。',skeleton:'although［it → keep（3人称単数） → rain（現在分詞）］ → they → decide（過去） → to［continue → the → game］'},
+        explanation:'although は「〜にもかかわらず」という譲歩の節を作ります。it keeps raining は「雨が降り続いている」という表現です。主節は decided to continue 〜（〜することに決めた）です。'
+      },
+      {
+        id:'march-06', ja:'その問題が難しいことは、誰の目にも明らかでした。', sub:'名詞節 that を文の主語にします。',
+        note:'that 節全体が主語になるので、主節の動詞は単数扱いの was です。',
+        blocks:[
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'the',text:'the',pos:'article'},{id:'problem',text:'problem',pos:'noun'},
+          {id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'difficult',text:'difficult',pos:'adj'},
+          {id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'immediately',text:'immediately',pos:'adv'},{id:'clear',text:'clear',pos:'adj'},
+          {id:'to',text:'to',pos:'prep'},{id:'everyone',text:'everyone',pos:'noun'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0}
+        ],
+        solution:[{id:'that',children:[{id:'the'},{id:'problem'},{id:'be1',form:'past'},{id:'difficult'}]},{id:'be2',form:'past'},{id:'immediately'},{id:'clear'},{id:'to'},{id:'everyone'}],
+        alternatives:[],
+        hints:{focus:'文全体の主語は「その問題が難しいこと」という that 節です。',think:'that 節は単数扱いなので、主節の be は was。that 節の中の be も過去形です。',skeleton:'that［the → problem → be（過去） → difficult］ → be（過去） → immediately → clear → to → everyone'},
+        explanation:'that the problem was difficult という名詞節全体が文の主語になっています。節は単数扱いなので、主節の動詞は was です。「誰の目にも明らか」は clear to everyone と表します。'
+      }
+    ]
+  },{
+    id:'02', title:'文法テーマ', wordLimit:85, questions:[
+      {
+        id:'march2-01', ja:'その知らせを聞いて、彼女はあまりに驚いて、しばらく何も言えませんでした。', sub:'分詞構文と「so 〜 that …」を組み合わせます。',
+        note:'文頭の Hearing 〜 が分詞構文、so surprised that 〜 が結果を表します。',
+        blocks:[
+          {id:'hearing',text:'hearing',type:'clause',role:'adv',clauseLabel:'分詞構文'},{id:'the',text:'the',pos:'article'},{id:'news',text:'news',pos:'noun'},
+          {id:'she',text:'she',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'so',text:'so',pos:'adv'},{id:'surprised',text:'surprised',pos:'adj'},
+          {id:'that',text:'that',type:'clause',role:'adv',clauseLabel:'結果の節'},{id:'she2',text:'she',pos:'noun'},{id:'could',text:'could',pos:'aux',modal:true},
+          {id:'not',text:'not',pos:'adv'},{id:'say',text:'say',pos:'verb',verb:true,lemma:'say'},{id:'anything',text:'anything',pos:'noun'},
+          {id:'for',text:'for',pos:'prep'},{id:'a',text:'a',pos:'article'},{id:'while',text:'while',pos:'noun'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'hearing',children:[{id:'the'},{id:'news'}]},{id:'she'},{id:'be',form:'past'},{id:'so'},{id:'surprised'},{id:'that',children:[{id:'she2'},{id:'could'},{id:'not'},{id:'say'},{id:'anything'},{id:'for'},{id:'a'},{id:'while'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「Hearing 〜, she was so surprised that 〜.」です。文頭は分詞構文、後半は so 〜 that の結果です。',think:'分詞構文 hearing の中は the news だけです。that の節は she could not say anything for a while の語順にします。',skeleton:'hearing［the → news］ → she → be（過去） → so → surprised → that［she → could → not → say → anything → for → a → while］'},
+        explanation:'Hearing the news は「その知らせを聞いて」という分詞構文で、主節の主語 she と意味上の主語が一致します。so surprised that she could not say anything は「あまりに驚いて何も言えなかった」という結果を表します。'
+      },
+      {
+        id:'march2-02', ja:'もしその時私がその事実を知っていたら、すぐに彼に警告することができたのに。', sub:'仮定法過去完了を使います。',
+        note:'if 節は had known、主節は could have warned の形です。',
+        blocks:[
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・仮定法'},{id:'I',text:'I',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'know',text:'know',pos:'verb',verb:true,lemma:'know'},
+          {id:'the',text:'the',pos:'article'},{id:'fact',text:'fact',pos:'noun'},{id:'at',text:'at',pos:'prep'},{id:'that',text:'that',pos:'adj'},{id:'time',text:'time',pos:'noun'},
+          {id:'I2',text:'I',pos:'noun'},{id:'could',text:'could',pos:'aux',modal:true},{id:'have2',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'warn',text:'warn',pos:'verb',verb:true,lemma:'warn'},{id:'him',text:'him',pos:'noun'},{id:'at2',text:'at',pos:'prep'},{id:'once',text:'once',pos:'adv'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'}
+        ],
+        solution:[{id:'if',children:[{id:'I'},{id:'have',form:'past'},{id:'know',form:'pp'},{id:'the'},{id:'fact'},{id:'at'},{id:'that'},{id:'time'}]},{id:'I2'},{id:'could'},{id:'have2'},{id:'warn',form:'pp'},{id:'him'},{id:'at2'},{id:'once'}],
+        alternatives:[],
+        hints:{focus:'仮定法過去完了の文です。if 節は「その時知っていたら」、主節は「警告できたのに」です。',think:'know の過去分詞は known、warn は規則変化で warned です。at once は「すぐに」というまとまりです。',skeleton:'if［I → have（過去） → know（過去分詞） → the → fact → at → that → time］ → I → could → have → warn（過去分詞） → him → at → once'},
+        explanation:'If I had known the fact at that time, I could have warned him at once. は仮定法過去完了です。know の過去分詞 known、have の過去形 had を使うのがポイントです。'
+      },
+      {
+        id:'march2-03', ja:'彼が授業で言うことは何でも、彼の生徒たちは熱心に耳を傾け、ノートに書き留めます。', sub:'複合関係代名詞 whatever の名詞節を使います。',
+        note:'whatever he says は「彼が言うことは何でも」という名詞節です。what でも表せます。',
+        blocks:[
+          {id:'his',text:'his',pos:'noun'},{id:'students',text:'students',pos:'noun'},{id:'listen',text:'listen',pos:'verb',verb:true,lemma:'listen'},
+          {id:'carefully',text:'carefully',pos:'adv'},{id:'to',text:'to',pos:'prep'},
+          {id:'whatever',text:'whatever',type:'clause',role:'noun',clauseLabel:'名詞節・複合関係詞',gap:'〈こと〉',gapIndex:2},
+          {id:'he',text:'he',pos:'noun'},{id:'say',text:'say',pos:'verb',verb:true,lemma:'say'},{id:'in',text:'in',pos:'prep'},{id:'class',text:'class',pos:'noun'},
+          {id:'and',text:'and',pos:'conj'},{id:'write',text:'write',pos:'verb',verb:true,lemma:'write'},{id:'it',text:'it',pos:'noun'},
+          {id:'down',text:'down',pos:'adv'},{id:'in2',text:'in',pos:'prep'},{id:'their',text:'their',pos:'noun'},{id:'notebooks',text:'notebooks',pos:'noun'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:2}
+        ],
+        solution:[{id:'his'},{id:'students'},{id:'listen'},{id:'carefully'},{id:'to'},{id:'whatever',children:[{id:'he'},{id:'say',person:'third'},{id:'in'},{id:'class'}],gapVisible:true,gapIndex:2},{id:'and'},{id:'write'},{id:'it'},{id:'down'},{id:'in2'},{id:'their'},{id:'notebooks'}],
+        alternatives:[
+          [{id:'his'},{id:'students'},{id:'listen'},{id:'carefully'},{id:'to'},{id:'what',children:[{id:'he'},{id:'say',person:'third'},{id:'in'},{id:'class'}],gapVisible:true,gapIndex:2},{id:'and'},{id:'write'},{id:'it'},{id:'down'},{id:'in2'},{id:'their'},{id:'notebooks'}]
+        ],
+        hints:{focus:'骨格は「His students listen carefully to 〜 and write it down 〜.」です。to の後ろに名詞節が入ります。',think:'whatever の節の中は he says in class で、空所は say の後ろ（目的語の位置）です。say は三人称単数で says です。',skeleton:'his → students → listen → carefully → to → whatever［he → say（3人称単数） → 〈こと〉 → in → class］ → and → write → it → down → in → their → notebooks'},
+        explanation:'whatever he says in class は「彼が授業で言うことは何でも」という名詞節で、listen to の目的語になっています。whatever は what でも置き換えられます。write it down は「書き留める」という表現です。'
+      },
+      {
+        id:'march2-04', ja:'私は、海の向こうに沈むそんなに美しい夕日を見たことがこれまで一度もありません。', sub:'否定語句 Never を文頭に置く倒置を使います。',
+        note:'Never have I seen 〜 は「一度も〜したことがない」の倒置構文です。',
+        blocks:[
+          {id:'never',text:'never',pos:'adv'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'I',text:'I',pos:'noun'},
+          {id:'see',text:'see',pos:'verb',verb:true,lemma:'see'},{id:'such',text:'such',pos:'adj'},{id:'a',text:'a',pos:'article'},
+          {id:'beautiful',text:'beautiful',pos:'adj'},{id:'sunset',text:'sunset',pos:'noun'},{id:'set',text:'set',pos:'verb',verb:true,lemma:'set'},
+          {id:'over',text:'over',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'sea',text:'sea',pos:'noun'},
+          {id:'very',text:'very',pos:'adv'}
+        ],
+        solution:[{id:'never'},{id:'have'},{id:'I'},{id:'see',form:'pp'},{id:'such'},{id:'a'},{id:'beautiful'},{id:'sunset'},{id:'set',form:'participle'},{id:'over'},{id:'the'},{id:'sea'}],
+        alternatives:[],
+        hints:{focus:'否定の副詞 Never を文頭に置くと、その後ろが疑問文の語順（have I 〜）になる倒置が起こります。',think:'see の過去分詞は seen。sunset の後ろの setting over the sea は「海の向こうに沈む」という後置修飾で、set の現在分詞です。',skeleton:'never → have → I → see（過去分詞） → such → a → beautiful → sunset → set（現在分詞） → over → the → sea'},
+        explanation:'Never have I seen such a beautiful sunset. は、否定語句を文頭に置く倒置構文で、経験の完全な否定を強調します。setting over the sea は sunset を後ろから修飾する現在分詞です。'
+      },
+      {
+        id:'march2-05', ja:'健康は、世界のどんな富にも劣らず大切なものです。', sub:'比較表現「no less 〜 than …」を使います。',
+        note:'no less important than 〜 は「〜に劣らず大切」という意味です。',
+        blocks:[
+          {id:'health',text:'health',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'no',text:'no',pos:'adv'},
+          {id:'less',text:'less',pos:'adv'},{id:'important',text:'important',pos:'adj'},{id:'than',text:'than',pos:'prep'},
+          {id:'any',text:'any',pos:'adj'},{id:'other',text:'other',pos:'adj'},{id:'wealth',text:'wealth',pos:'noun'},
+          {id:'in',text:'in',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'world',text:'world',pos:'noun'},
+          {id:'more',text:'more',pos:'adv'}
+        ],
+        solution:[{id:'health'},{id:'be',person:'is'},{id:'no'},{id:'less'},{id:'important'},{id:'than'},{id:'any'},{id:'other'},{id:'wealth'},{id:'in'},{id:'the'},{id:'world'}],
+        alternatives:[],
+        hints:{focus:'「〜に劣らず大切」は no less important than 〜 という決まった形です。',think:'no less の後ろは原級の important を置きます。比較の相手は any other wealth in the world です。',skeleton:'health → be（is） → no → less → important → than → any → other → wealth → in → the → world'},
+        explanation:'Health is no less important than any other wealth in the world. の no less 〜 than は「〜に劣らず…」という意味で、as 〜 as と同じくらいの価値があることを表します。'
+      },
+      {
+        id:'march2-06', ja:'彼は、どんなに忙しいときでも、必ず家族と一緒に夕食をとるようにしています。', sub:'接続詞 when の後ろの主語・be動詞の省略を使います。',
+        note:'even when very busy は「どんなに忙しいときでも」で、主語と be が省略されています。',
+        blocks:[
+          {id:'he',text:'he',pos:'noun'},{id:'always',text:'always',pos:'adv'},{id:'try',text:'try',pos:'verb',verb:true,lemma:'try'},
+          {id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'dinner',text:'dinner',pos:'noun'},{id:'with',text:'with',pos:'prep'},{id:'his',text:'his',pos:'noun'},{id:'family',text:'family',pos:'noun'},
+          {id:'even',text:'even',pos:'adv'},{id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節・省略'},
+          {id:'very',text:'very',pos:'adv'},{id:'busy',text:'busy',pos:'adj'},
+          {id:'although',text:'although',type:'clause',role:'adv',clauseLabel:'譲歩の節'}
+        ],
+        solution:[{id:'he'},{id:'always'},{id:'try',person:'third'},{id:'to',children:[{id:'have'},{id:'dinner'},{id:'with'},{id:'his'},{id:'family'}]},{id:'even'},{id:'when',children:[{id:'very'},{id:'busy'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「He always tries to have dinner with his family even when 〜.」です。when の中身は省略形です。',think:'when の節は主語 he と be が省略され、very busy だけが残ります。try は三人称単数で tries です。',skeleton:'he → always → try（3人称単数） → to［have → dinner → with → his → family］ → even → when［very → busy］'},
+        explanation:'even when very busy は「どんなに忙しいときでも」という意味で、when の後ろの主語と be 動詞が省略されています（when he is very busy の省略形）。省略は接続詞の節でよく起こります。'
+      }
+    ]
+  }]},
+  kokuritsu: {label:'難関国公立', plannedSets:2, sets:[{
+    id:'01', title:'長文・複合構文', wordLimit:85, questions:[
+      {
+        id:'koku-01', ja:'彼が会議で述べたことは、必ずしも真実ではありませんでしたが、多くの人々は結局それを信じました。', sub:'名詞節 what を主語にし、but でつなぎます。',
+        note:'what の節の中で mention の目的語が空所になります。',
+        blocks:[
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:2},{id:'he',text:'he',pos:'noun'},
+          {id:'mention',text:'mention',pos:'verb',verb:true,lemma:'mention'},{id:'at',text:'at',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'meeting',text:'meeting',pos:'noun'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'not',text:'not',pos:'adv'},{id:'necessarily',text:'necessarily',pos:'adv'},{id:'true',text:'true',pos:'adj'},
+          {id:'but',text:'but',pos:'conj'},{id:'many',text:'many',pos:'adj'},{id:'people',text:'people',pos:'noun'},
+          {id:'believe',text:'believe',pos:'verb',verb:true,lemma:'believe'},{id:'it',text:'it',pos:'noun'},
+          {id:'in',text:'in',pos:'prep'},{id:'the2',text:'the',pos:'article'},{id:'end',text:'end',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'}
+        ],
+        solution:[{id:'what',children:[{id:'he'},{id:'mention',form:'past'},{id:'at'},{id:'the'},{id:'meeting'}],gapVisible:true,gapIndex:2},{id:'be',form:'past'},{id:'not'},{id:'necessarily'},{id:'true'},{id:'but'},{id:'many'},{id:'people'},{id:'believe',form:'past'},{id:'it'},{id:'in'},{id:'the2'},{id:'end'}],
+        alternatives:[],
+        hints:{focus:'主語は「彼が会議で述べたこと」という what の名詞節です。後半は but でつながります。',think:'what は mention の目的語で、空所は mentioned の後ろです。主節の be は過去形 was にします。',skeleton:'what［he → mention（過去） → 〈こと〉 → at → the → meeting］ → be（過去） → not → necessarily → true → but → many → people → believe（過去） → it → in → the → end'},
+        explanation:'what he mentioned at the meeting は「彼が会議で述べたこと」という名詞節で、文の主語です。what は mentioned の目的語に当たります。not necessarily true は「必ずしも真実ではない」という部分否定です。'
+      },
+      {
+        id:'koku-02', ja:'技術が進歩すればするほど、私たちの生活は便利になりますが、その一方で失うものも増えていきます。', sub:'相関比較級「the more 〜, the more 〜」を使います。',
+        note:'the more のまとまりを3回使う相関比較級の文です。',
+        blocks:[
+          {id:'more1',text:'the more',pos:'adv'},{id:'technology',text:'technology',pos:'noun'},{id:'advance',text:'advance',pos:'verb',verb:true,lemma:'advance'},
+          {id:'more2',text:'the more',pos:'adv'},{id:'convenient',text:'convenient',pos:'adj'},{id:'our',text:'our',pos:'noun'},{id:'life',text:'life',pos:'noun'},
+          {id:'become',text:'become',pos:'verb',verb:true,lemma:'become'},{id:'but',text:'but',pos:'conj'},
+          {id:'more3',text:'the more',pos:'adv'},{id:'we',text:'we',pos:'noun'},{id:'lose',text:'lose',pos:'verb',verb:true,lemma:'lose'},
+          {id:'at',text:'at',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'same',text:'same',pos:'adj'},{id:'time',text:'time',pos:'noun'},
+          {id:'most',text:'most',pos:'adj'},{id:'progress',text:'progress',pos:'verb',verb:true,lemma:'progress'}
+        ],
+        solution:[{id:'more1'},{id:'technology'},{id:'advance',person:'third'},{id:'more2'},{id:'convenient'},{id:'our'},{id:'life'},{id:'become',person:'third'},{id:'but'},{id:'more3'},{id:'we'},{id:'lose'},{id:'at'},{id:'the'},{id:'same'},{id:'time'}],
+        alternatives:[],
+        hints:{focus:'「〜すればするほど、ますます〜」の相関比較級です。the more のまとまりが3回出てきます。',think:'technology は三人称単数なので advance は advances、become は becomes です。最後は「同時に」という at the same time で締めます。',skeleton:'the more → technology → advance（3人称単数） → the more → convenient → our → life → become（3人称単数） → but → the more → we → lose → at → the → same → time'},
+        explanation:'the more technology advances, the more convenient our life becomes は「技術が進歩すればするほど、私たちの生活は便利になる」という相関比較級です。後半の the more we lose は「失うものも増える」という意味を表しています。'
+      },
+      {
+        id:'koku-03', ja:'彼が賞を受け取ったという知らせを聞いたとき、彼の母親がどれほど喜んだかは、想像に難くありません。', sub:'不定詞の中に名詞節 how と時間の節 when、その中に同格の that を入れます。',
+        note:'節の中に節が入る三重構造です。外側から順に組み立てます。',
+        blocks:[
+          {id:'it',text:'it',pos:'noun'},{id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'not',text:'not',pos:'adv'},{id:'difficult',text:'difficult',pos:'adj'},
+          {id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},{id:'imagine',text:'imagine',pos:'verb',verb:true,lemma:'imagine'},
+          {id:'how',text:'how',type:'clause',role:'noun',clauseLabel:'名詞節・疑問詞'},{id:'happy',text:'happy',pos:'adj'},{id:'his',text:'his',pos:'noun'},
+          {id:'mother',text:'mother',pos:'noun'},{id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'she',text:'she',pos:'noun'},{id:'learn',text:'learn',pos:'verb',verb:true,lemma:'learn'},
+          {id:'the',text:'the',pos:'article'},{id:'news',text:'news',pos:'noun'},{id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・同格'},
+          {id:'he',text:'he',pos:'noun'},{id:'receive',text:'receive',pos:'verb',verb:true,lemma:'receive'},{id:'the2',text:'the',pos:'article'},{id:'prize',text:'prize',pos:'noun'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'it'},{id:'be1',person:'is'},{id:'not'},{id:'difficult'},{id:'to',children:[{id:'imagine'},{id:'how',children:[{id:'happy'},{id:'his'},{id:'mother'},{id:'be2',form:'past'}]},{id:'when',children:[{id:'she'},{id:'learn',form:'past'},{id:'the'},{id:'news'},{id:'that',children:[{id:'he'},{id:'receive',form:'past'},{id:'the2'},{id:'prize'}]}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「It is not difficult to imagine 〜.」です。imagine の後ろに「どれほど喜んだか」の名詞節 how、その後ろに when の節が続きます。',think:'how の節は how happy his mother was（感嘆に近い疑問詞節）。when の節の中の that は news と同格です。',skeleton:'it → be（is） → not → difficult → to［imagine → how［happy → his → mother → be（過去）］ → when［she → learn（過去） → the → news → that［he → receive（過去） → the → prize］］］'},
+        explanation:'to imagine の後ろに、名詞節 how happy his mother was と時間の節 when she learned the news が並びます。news の後ろの that he received the prize は同格の名詞節です。外側の構造から順に組み立てるのがコツです。'
+      },
+      {
+        id:'koku-04', ja:'この地域では、かつて豊かだった森林が今では失われつつあり、生態系への影響が心配されています。', sub:'関係詞節と進行形の受動に近い表現を組み合わせます。',
+        note:'「is now disappearing」は消えつつある進行形、「is worried about」で「心配されている」を表します。',
+        blocks:[
+          {id:'in',text:'in',pos:'prep'},{id:'this',text:'this',pos:'adj'},{id:'area',text:'area',pos:'noun'},{id:'the',text:'the',pos:'article'},
+          {id:'forest',text:'forest',pos:'noun'},{id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈forest〉',gapIndex:0},
+          {id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'once',text:'once',pos:'adv'},{id:'rich',text:'rich',pos:'adj'},
+          {id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'now',text:'now',pos:'adv'},{id:'disappear',text:'disappear',pos:'verb',verb:true,lemma:'disappear'},
+          {id:'and',text:'and',pos:'conj'},{id:'the2',text:'the',pos:'article'},{id:'influence',text:'influence',pos:'noun'},
+          {id:'on',text:'on',pos:'prep'},{id:'the3',text:'the',pos:'article'},{id:'ecosystem',text:'ecosystem',pos:'noun'},
+          {id:'be3',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'worried',text:'worried',pos:'adj'},{id:'about',text:'about',pos:'prep'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈forest〉',gapIndex:0},{id:'where',text:'where',type:'clause',role:'adj',clauseLabel:'関係副詞・場所',gap:'〈場所〉',gapIndex:0}
+        ],
+        solution:[{id:'in'},{id:'this'},{id:'area'},{id:'the'},{id:'forest'},{id:'that',children:[{id:'be1',form:'past'},{id:'once'},{id:'rich'}],gapVisible:true,gapIndex:0},{id:'be2',person:'is'},{id:'now'},{id:'disappear',form:'participle'},{id:'and'},{id:'the2'},{id:'influence'},{id:'on'},{id:'the3'},{id:'ecosystem'},{id:'be3',person:'is'},{id:'worried'},{id:'about'}],
+        alternatives:[
+          [{id:'in'},{id:'this'},{id:'area'},{id:'the'},{id:'forest'},{id:'which',children:[{id:'be1',form:'past'},{id:'once'},{id:'rich'}],gapVisible:true,gapIndex:0},{id:'be2',person:'is'},{id:'now'},{id:'disappear',form:'participle'},{id:'and'},{id:'the2'},{id:'influence'},{id:'on'},{id:'the3'},{id:'ecosystem'},{id:'be3',person:'is'},{id:'worried'},{id:'about'}]
+        ],
+        hints:{focus:'主語は the forest that 〜 というまとまりです。後半は and で別の文がつながります。',think:'関係詞節の中は was once rich。主節は is now disappearing（進行形）です。forest は単数なので is を使います。',skeleton:'in → this → area → the → forest → that［〈forest〉 → be（過去） → once → rich］ → be（is） → now → disappear（現在分詞） → and → the → influence → on → the → ecosystem → be（is） → worried → about'},
+        explanation:'that was once rich は forest を説明する関係詞節で、which でも置き換えられます。is now disappearing は「今では失われつつある」という進行形、is worried about は「心配されている」という表現です。'
+      },
+      {
+        id:'koku-05', ja:'どんなに一生懸命努力しても、誰にでも成功が保証されるわけではありません。', sub:'複合関係副詞 no matter how の譲歩を表します。',
+        note:'no matter how 〜 は「どんなに〜でも」という譲歩のまとまりです。although でも書き換えられます。',
+        blocks:[
+          {id:'nmh',text:'no matter how',type:'clause',role:'adv',clauseLabel:'複合関係副詞・譲歩'},{id:'hard',text:'hard',pos:'adv'},{id:'you',text:'you',pos:'noun'},
+          {id:'try',text:'try',pos:'verb',verb:true,lemma:'try'},{id:'success',text:'success',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'not',text:'not',pos:'adv'},{id:'always',text:'always',pos:'adv'},{id:'guarantee',text:'guarantee',pos:'verb',verb:true,lemma:'guarantee'},
+          {id:'for',text:'for',pos:'prep'},{id:'everyone',text:'everyone',pos:'noun'},
+          {id:'although',text:'although',type:'clause',role:'adv',clauseLabel:'譲歩の節'},{id:'very',text:'very',pos:'adv'}
+        ],
+        solution:[{id:'nmh',children:[{id:'hard'},{id:'you'},{id:'try'}]},{id:'success'},{id:'be',person:'is'},{id:'not'},{id:'always'},{id:'guarantee',form:'pp'},{id:'for'},{id:'everyone'}],
+        alternatives:[
+          [{id:'although',children:[{id:'you'},{id:'try'},{id:'hard'}]},{id:'success'},{id:'be',person:'is'},{id:'not'},{id:'always'},{id:'guarantee',form:'pp'},{id:'for'},{id:'everyone'}]
+        ],
+        hints:{focus:'「どんなに〜しても」は no matter how のまとまりで文頭に置きます。中は hard → you → try の語順です。',think:'主節は受動態 is not always guaranteed（部分否定）です。although you try hard でも同じ意味になります。',skeleton:'no matter how［hard → you → try］ → success → be（is） → not → always → guarantee（過去分詞） → for → everyone'},
+        explanation:'no matter how hard you try は「どんなに一生懸命努力しても」という譲歩のまとまりです。主節の is not always guaranteed は「誰にでも保証されるわけではない」という部分否定で、guarantee は受動態の過去分詞です。'
+      },
+      {
+        id:'koku-06', ja:'彼が最後にその村を訪れてから、もう10年以上が経ちました。', sub:'時間の節 since を使って「〜してから」を表します。',
+        note:'「have passed」は現在完了、since の節は過去形です。',
+        blocks:[
+          {id:'more',text:'more',pos:'adv'},{id:'than',text:'than',pos:'prep'},{id:'ten',text:'ten',pos:'noun'},{id:'years',text:'years',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'pass',text:'pass',pos:'verb',verb:true,lemma:'pass'},
+          {id:'since',text:'since',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'he',text:'he',pos:'noun'},
+          {id:'visit',text:'visit',pos:'verb',verb:true,lemma:'visit'},{id:'the',text:'the',pos:'article'},{id:'village',text:'village',pos:'noun'},
+          {id:'for',text:'for',pos:'prep'},{id:'the2',text:'the',pos:'article'},{id:'last',text:'last',pos:'adj'},{id:'time',text:'time',pos:'noun'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'ago',text:'ago',pos:'adv'}
+        ],
+        solution:[{id:'more'},{id:'than'},{id:'ten'},{id:'years'},{id:'have'},{id:'pass',form:'pp'},{id:'since',children:[{id:'he'},{id:'visit',form:'past'},{id:'the'},{id:'village'},{id:'for'},{id:'the2'},{id:'last'},{id:'time'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「More than ten years have passed since 〜.」です。主節は現在完了、since の節は過去の出来事です。',think:'years が主語なので have を使います。since の節の中は visited と過去形にします。',skeleton:'more → than → ten → years → have → pass（過去分詞） → since［he → visit（過去） → the → village → for → the → last → time］'},
+        explanation:'more than ten years have passed は「10年以上が経った」という現在完了の文です。since he visited the village for the last time は「彼が最後にその村を訪れてから」という時間の節で、中は過去形です。'
+      }
+    ]
+  },{
+    id:'02', title:'文法テーマ', wordLimit:99, questions:[
+      {
+        id:'koku2-01', ja:'その知らせはあまりに衝撃的だったので、彼はショックでしばらく椅子から立ち上がることができませんでした。', sub:'倒置「So 〜 was … that …」を使います。',
+        note:'So shocking was the news that 〜 は「あまりに衝撃的だったので」という倒置構文です。',
+        blocks:[
+          {id:'so',text:'so',pos:'adv'},{id:'shocking',text:'shocking',pos:'adj'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'the',text:'the',pos:'article'},{id:'news',text:'news',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adv',clauseLabel:'結果の節'},{id:'he',text:'he',pos:'noun'},{id:'could',text:'could',pos:'aux',modal:true},
+          {id:'not',text:'not',pos:'adv'},{id:'stand',text:'stand',pos:'verb',verb:true,lemma:'stand'},{id:'up',text:'up',pos:'adv'},
+          {id:'from',text:'from',pos:'prep'},{id:'his',text:'his',pos:'noun'},{id:'chair',text:'chair',pos:'noun'},
+          {id:'for',text:'for',pos:'prep'},{id:'a',text:'a',pos:'article'},{id:'while',text:'while',pos:'noun'},
+          {id:'very',text:'very',pos:'adv'}
+        ],
+        solution:[{id:'so'},{id:'shocking'},{id:'be',form:'past'},{id:'the'},{id:'news'},{id:'that',children:[{id:'he'},{id:'could'},{id:'not'},{id:'stand'},{id:'up'},{id:'from'},{id:'his'},{id:'chair'},{id:'for'},{id:'a'},{id:'while'}]}],
+        alternatives:[],
+        hints:{focus:'「so＋形容詞」を文頭に置くと、be 動詞と主語が倒置します。So shocking was the news 〜 の形です。',think:'that の節は結果を表し、he could not stand up from his chair for a while の語順です。',skeleton:'so → shocking → be（過去） → the → news → that［he → could → not → stand → up → from → his → chair → for → a → while］'},
+        explanation:'So shocking was the news that he could not stand up 〜 は、so＋形容詞を強調して文頭に置く倒置構文です。通常の語順 The news was so shocking that 〜 と同じ意味を、強い印象で表します。'
+      },
+      {
+        id:'koku2-02', ja:'万一そのようなことが起こったら、ためらわずにすぐ私に連絡してください。', sub:'仮定法の if を省略する倒置「Should 〜」を使います。',
+        note:'Should such a thing happen は If such a thing should happen の倒置形です。if を使った形でも表せます。',
+        blocks:[
+          {id:'should',text:'should',pos:'aux',modal:true},{id:'such',text:'such',pos:'adj'},{id:'a',text:'a',pos:'article'},
+          {id:'thing',text:'thing',pos:'noun'},{id:'happen',text:'happen',pos:'verb',verb:true,lemma:'happen'},
+          {id:'please',text:'please',pos:'adv'},{id:'do',text:'do',pos:'verb',verb:true,lemma:'do'},{id:'not',text:'not',pos:'adv'},
+          {id:'hesitate',text:'hesitate',pos:'verb',verb:true,lemma:'hesitate'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'let',text:'let',pos:'verb',verb:true,lemma:'let'},{id:'me',text:'me',pos:'noun'},{id:'know',text:'know',pos:'verb',verb:true,lemma:'know'},
+          {id:'at',text:'at',pos:'prep'},{id:'once',text:'once',pos:'adv'},
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・仮定法'}
+        ],
+        solution:[{id:'should'},{id:'such'},{id:'a'},{id:'thing'},{id:'happen'},{id:'please'},{id:'do'},{id:'not'},{id:'hesitate'},{id:'to',children:[{id:'let'},{id:'me'},{id:'know'}]},{id:'at'},{id:'once'}],
+        alternatives:[
+          [{id:'if',children:[{id:'such'},{id:'a'},{id:'thing'},{id:'happen',person:'third'}]},{id:'please'},{id:'do'},{id:'not'},{id:'hesitate'},{id:'to',children:[{id:'let'},{id:'me'},{id:'know'}]},{id:'at'},{id:'once'}]
+        ],
+        hints:{focus:'文頭の Should は「万一〜したら」という仮定法の倒置です。if を省略して should を前に出します。',think:'happen は原形のままです。後半は do not hesitate to let me know at once（ためらわずにすぐ知らせて）の語順です。if 節で書く形も正解です。',skeleton:'should → such → a → thing → happen → please → do → not → hesitate → to［let → me → know］ → at → once'},
+        explanation:'Should such a thing happen は、If such a thing should happen の if を省略し、should を文頭に出した倒置形で、「万一〜したら」という意味です。let me know は「私に知らせる」という表現です。'
+      },
+      {
+        id:'koku2-03', ja:'宿題を終えてから、彼は友達とサッカーをしに公園へ出かけました。', sub:'完了形の分詞構文「Having 〜」を使います。',
+        note:'Having finished 〜 は「〜を終えてから」という完了形の分詞構文です。after の節でも表せます。',
+        blocks:[
+          {id:'having',text:'Having',type:'clause',role:'adv',clauseLabel:'分詞構文・完了形'},{id:'finish',text:'finish',pos:'verb',verb:true,lemma:'finish'},
+          {id:'his',text:'his',pos:'noun'},{id:'homework',text:'homework',pos:'noun'},
+          {id:'he',text:'he',pos:'noun'},{id:'go',text:'go',pos:'verb',verb:true,lemma:'go'},{id:'out',text:'out',pos:'adv'},
+          {id:'toP',text:'to',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'park',text:'park',pos:'noun'},
+          {id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞・目的'},{id:'play',text:'play',pos:'verb',verb:true,lemma:'play'},
+          {id:'soccer',text:'soccer',pos:'noun'},{id:'with',text:'with',pos:'prep'},{id:'his2',text:'his',pos:'noun'},{id:'friends',text:'friends',pos:'noun'},
+          {id:'after',text:'after',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'he2',text:'he',pos:'noun'}
+        ],
+        solution:[{id:'having',children:[{id:'finish',form:'pp'},{id:'his'},{id:'homework'}]},{id:'he'},{id:'go',form:'past'},{id:'out'},{id:'toP'},{id:'the'},{id:'park'},{id:'to',children:[{id:'play'},{id:'soccer'},{id:'with'},{id:'his2'},{id:'friends'}]}],
+        alternatives:[
+          [{id:'after',children:[{id:'he2'},{id:'finish',form:'past'},{id:'his'},{id:'homework'}]},{id:'he'},{id:'go',form:'past'},{id:'out'},{id:'toP'},{id:'the'},{id:'park'},{id:'to',children:[{id:'play'},{id:'soccer'},{id:'with'},{id:'his2'},{id:'friends'}]}]
+        ],
+        hints:{focus:'骨格は「Having finished 〜, he went out to the park to 〜.」です。完了形の分詞構文が文頭です。',think:'Having の中は finished his homework（過去分詞）。go の過去形は went、目的の不定詞 to play soccer 〜 が続きます。after の節で書く形も正解です。',skeleton:'Having［finish（過去分詞） → his → homework］ → he → go（過去） → out → to → the → park → to［play → soccer → with → his → friends］'},
+        explanation:'Having finished his homework は「宿題を終えてから」という完了形の分詞構文で、主節より前の出来事を表します。After he finished his homework という節の形でも同じ意味になります。'
+      },
+      {
+        id:'koku2-04', ja:'その機械は、正しく使えば、従来のものより3倍速く作業できます。', sub:'省略された条件の節と、倍数表現「three times as 〜 as」を使います。',
+        note:'If used properly は主語＋be が省略された条件の節です。when の節でも表せます。',
+        blocks:[
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・省略'},{id:'use',text:'use',pos:'verb',verb:true,lemma:'use'},{id:'properly',text:'properly',pos:'adv'},
+          {id:'the',text:'the',pos:'article'},{id:'machine',text:'machine',pos:'noun'},{id:'can',text:'can',pos:'aux',modal:true},
+          {id:'work',text:'work',pos:'verb',verb:true,lemma:'work'},{id:'three',text:'three',pos:'noun'},{id:'times',text:'times',pos:'noun'},
+          {id:'as1',text:'as',pos:'adv'},{id:'fast',text:'fast',pos:'adv'},{id:'as2',text:'as',pos:'conj'},
+          {id:'the2',text:'the',pos:'article'},{id:'old',text:'old',pos:'adj'},{id:'one',text:'one',pos:'noun'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節・省略'}
+        ],
+        solution:[{id:'if',children:[{id:'use',form:'pp'},{id:'properly'}]},{id:'the'},{id:'machine'},{id:'can'},{id:'work'},{id:'three'},{id:'times'},{id:'as1'},{id:'fast'},{id:'as2'},{id:'the2'},{id:'old'},{id:'one'}],
+        alternatives:[
+          [{id:'when',children:[{id:'use',form:'pp'},{id:'properly'}]},{id:'the'},{id:'machine'},{id:'can'},{id:'work'},{id:'three'},{id:'times'},{id:'as1'},{id:'fast'},{id:'as2'},{id:'the2'},{id:'old'},{id:'one'}]
+        ],
+        hints:{focus:'文頭の節は「（機械が）正しく使われれば」の省略形です。中は過去分詞 used だけが残ります。',think:'倍数は three times as fast as 〜 の形です。比較の相手は the old one（従来のもの）です。',skeleton:'if［use（過去分詞） → properly］ → the → machine → can → work → three → times → as → fast → as → the → old → one'},
+        explanation:'If used properly は If it is used properly の主語と be 動詞を省略した条件の節です。three times as fast as the old one は「従来のものより3倍速く」という倍数表現です。'
+      },
+      {
+        id:'koku2-05', ja:'彼が家に着くやいなや、激しい雨が降り始めました。', sub:'倒置「Hardly 〜 when …」を使います。',
+        note:'Hardly had he arrived 〜 when … は「着くやいなや」という倒置構文です。No sooner 〜 than でも表せます。',
+        blocks:[
+          {id:'hardly',text:'hardly',pos:'adv'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'he',text:'he',pos:'noun'},
+          {id:'arrive',text:'arrive',pos:'verb',verb:true,lemma:'arrive'},{id:'home',text:'home',pos:'adv'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'it',text:'it',pos:'noun'},
+          {id:'begin',text:'begin',pos:'verb',verb:true,lemma:'begin'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'rain',text:'rain',pos:'verb',verb:true,lemma:'rain'},{id:'heavily',text:'heavily',pos:'adv'},
+          {id:'no',text:'no',pos:'adv'},{id:'sooner',text:'sooner',pos:'adv'},{id:'than',text:'than',type:'clause',role:'adv',clauseLabel:'比較の節'}
+        ],
+        solution:[{id:'hardly'},{id:'have',form:'past'},{id:'he'},{id:'arrive',form:'pp'},{id:'home'},{id:'when',children:[{id:'it'},{id:'begin',form:'past'},{id:'to',children:[{id:'rain'},{id:'heavily'}]}]}],
+        alternatives:[
+          [{id:'no'},{id:'sooner'},{id:'have',form:'past'},{id:'he'},{id:'arrive',form:'pp'},{id:'home'},{id:'than',children:[{id:'it'},{id:'begin',form:'past'},{id:'to',children:[{id:'rain'},{id:'heavily'}]}]}]
+        ],
+        hints:{focus:'Hardly を文頭に置くと had he 〜 と倒置します。「着くやいなや雨が降り始めた」です。',think:'arrive の過去分詞は arrived、begin の過去形は began です。No sooner 〜 than の形でも同じ意味になります。',skeleton:'hardly → have（過去） → he → arrive（過去分詞） → home → when［it → begin（過去） → to［rain → heavily］］'},
+        explanation:'Hardly had he arrived home when it began to rain heavily. は「家に着くやいなや激しい雨が降り始めた」という倒置構文です。Hardly 〜 when と No sooner 〜 than はセットで覚える構文です。'
+      },
+      {
+        id:'koku2-06', ja:'あのとき彼が私の忠告を聞いていれば、今頃こんな問題に直面してはいなかったでしょう。', sub:'混合仮定法（過去の仮定＋現在の結果）を使います。',
+        note:'if 節は過去完了、主節は would＋進行形という混合仮定法です。',
+        blocks:[
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・仮定法'},{id:'he',text:'he',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'listen',text:'listen',pos:'verb',verb:true,lemma:'listen'},
+          {id:'to',text:'to',pos:'prep'},{id:'my',text:'my',pos:'noun'},{id:'advice',text:'advice',pos:'noun'},{id:'then',text:'then',pos:'adv'},
+          {id:'he2',text:'he',pos:'noun'},{id:'would',text:'would',pos:'aux',modal:true},{id:'not',text:'not',pos:'adv'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'face',text:'face',pos:'verb',verb:true,lemma:'face'},
+          {id:'such',text:'such',pos:'adj'},{id:'a',text:'a',pos:'article'},{id:'problem',text:'problem',pos:'noun'},{id:'now',text:'now',pos:'adv'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'}
+        ],
+        solution:[{id:'if',children:[{id:'he'},{id:'have',form:'past'},{id:'listen',form:'pp'},{id:'to'},{id:'my'},{id:'advice'},{id:'then'}]},{id:'he2'},{id:'would'},{id:'not'},{id:'be'},{id:'face',form:'participle'},{id:'such'},{id:'a'},{id:'problem'},{id:'now'}],
+        alternatives:[],
+        hints:{focus:'「あのとき〜していれば、今頃〜していない」という、過去の仮定と現在の結果を混ぜた混合仮定法です。',think:'if 節は had listened to 〜（過去完了）。主節は would not be facing 〜（現在進行形の仮定）で、face は現在分詞です。',skeleton:'if［he → have（過去） → listen（過去分詞） → to → my → advice → then］ → he → would → not → be → face（現在分詞） → such → a → problem → now'},
+        explanation:'If he had listened to my advice then, he would not be facing such a problem now. は混合仮定法です。過去の行為への仮定（had listened）と、現在の状態への結果（would not be facing）が組み合わさっています。'
+      }
+    ]
+  }]},
+  top: {label:'最難関国公立', plannedSets:2, sets:[{
+    id:'01', title:'長文・複合構文', wordLimit:99, questions:[
+      {
+        id:'top-01', ja:'彼がその問題を解決できたのは、決して諦めず、周囲の人々の助言を素直に受け入れたからです。', sub:'名詞節 what の中に不定詞、理由を2つの that 節で並べます。',
+        note:'「was that 〜 and that 〜」と、理由の名詞節を2つ並べる構文です。',
+        blocks:[
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'enable',text:'enable',pos:'verb',verb:true,lemma:'enable'},
+          {id:'him',text:'him',pos:'noun'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},{id:'solve',text:'solve',pos:'verb',verb:true,lemma:'solve'},
+          {id:'the',text:'the',pos:'article'},{id:'problem',text:'problem',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},
+          {id:'that1',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'he',text:'he',pos:'noun'},{id:'never',text:'never',pos:'adv'},
+          {id:'stop',text:'stop',pos:'verb',verb:true,lemma:'stop'},{id:'try',text:'try',pos:'verb',verb:true,lemma:'try'},
+          {id:'and',text:'and',pos:'conj'},{id:'that2',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'he2',text:'he',pos:'noun'},
+          {id:'accept',text:'accept',pos:'verb',verb:true,lemma:'accept'},{id:'the2',text:'the',pos:'article'},{id:'advice',text:'advice',pos:'noun'},
+          {id:'of',text:'of',pos:'prep'},{id:'others',text:'others',pos:'noun'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'what',children:[{id:'enable',form:'past'},{id:'him'},{id:'to',children:[{id:'solve'},{id:'the'},{id:'problem'}]}],gapVisible:true,gapIndex:0},{id:'be',form:'past'},{id:'that1',children:[{id:'he'},{id:'never'},{id:'stop',form:'past'},{id:'try',form:'gerund'}]},{id:'and'},{id:'that2',children:[{id:'he2'},{id:'accept',form:'past'},{id:'the2'},{id:'advice'},{id:'of'},{id:'others'}]}],
+        alternatives:[],
+        hints:{focus:'主語は「彼がその問題を解決できたこと」という what の名詞節です。中に to solve 〜 の不定詞が入ります。',think:'was の後ろは理由を表す名詞節 that が2つ、and で並びます。「諦めず」は never stopped trying と表します。',skeleton:'what［〈こと〉 → enable（過去） → him → to［solve → the → problem］］ → be（過去） → that［he → never → stop（過去） → try（動名詞）］ → and → that［he → accept（過去） → the → advice → of → others］'},
+        explanation:'what enabled him to solve the problem は「彼がその問題を解決できたこと」という名詞節で、what が主語の空所です。was の後ろには理由を表す that 節が2つ並んでいます。never stopped trying は「決して諦めなかった」という表現です。'
+      },
+      {
+        id:'top-02', ja:'その新しい制度が導入されれば、多くの問題が解決されるだろうと期待されています。', sub:'名詞節 that の中に条件の節 if と受動態を入れます。',
+        note:'It is expected that 〜 の that 節の中に、if 節と will be solved が入ります。',
+        blocks:[
+          {id:'it',text:'it',pos:'noun'},{id:'be1',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'expect',text:'expect',pos:'verb',verb:true,lemma:'expect'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節'},
+          {id:'the',text:'the',pos:'article'},{id:'new',text:'new',pos:'adj'},{id:'system',text:'system',pos:'noun'},
+          {id:'be2',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'introduce',text:'introduce',pos:'verb',verb:true,lemma:'introduce'},
+          {id:'many',text:'many',pos:'adj'},{id:'problems',text:'problems',pos:'noun'},{id:'will',text:'will',pos:'aux',modal:true},
+          {id:'be3',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'solve',text:'solve',pos:'verb',verb:true,lemma:'solve'},
+          {id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0},{id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'}
+        ],
+        solution:[{id:'it'},{id:'be1',person:'is'},{id:'expect',form:'pp'},{id:'that',children:[{id:'if',children:[{id:'the'},{id:'new'},{id:'system'},{id:'be2',person:'is'},{id:'introduce',form:'pp'}]},{id:'many'},{id:'problems'},{id:'will'},{id:'be3'},{id:'solve',form:'pp'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「It is expected that 〜.」です。that 節の中に if 節と、その結果の文が入ります。',think:'if 節の中は is introduced（受動態・現在形）、結果は will be solved（受動態・未来）です。expect 自体も受動態 expected にします。',skeleton:'it → be（is） → expect（過去分詞） → that［if［the → new → system → be（is） → introduce（過去分詞）］ → many → problems → will → be → solve（過去分詞）］'},
+        explanation:'It is expected that 〜 は「〜だろうと期待されている」という構文です。that 節の中では、条件の if 節が is introduced（現在の受動態）、結果の部分が will be solved（未来の受動態）になっています。'
+      },
+      {
+        id:'top-03', ja:'彼が両親に宛てて書いた手紙には、彼が二度と戻らないだろうということが、はっきりと書かれていました。', sub:'関係詞節と名詞節 that を1文に組み合わせます。',
+        note:'手紙を説明する関係詞節と、書かれていた内容の名詞節 that が共存します。同じ write の過去形と過去分詞を使い分けます。',
+        blocks:[
+          {id:'in',text:'in',pos:'prep'},{id:'the',text:'the',pos:'article'},{id:'letter',text:'letter',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈letter〉',gapIndex:2},{id:'he',text:'he',pos:'noun'},
+          {id:'writeIn',text:'write',pos:'verb',verb:true,lemma:'write'},{id:'to',text:'to',pos:'prep'},{id:'his',text:'his',pos:'noun'},{id:'parents',text:'parents',pos:'noun'},
+          {id:'it',text:'it',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'clearly',text:'clearly',pos:'adv'},
+          {id:'write',text:'write',pos:'verb',verb:true,lemma:'write'},
+          {id:'that2',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'he2',text:'he',pos:'noun'},{id:'would',text:'would',pos:'aux',modal:true},
+          {id:'never',text:'never',pos:'adv'},{id:'return',text:'return',pos:'verb',verb:true,lemma:'return'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈letter〉',gapIndex:2}
+        ],
+        solution:[{id:'in'},{id:'the'},{id:'letter'},{id:'that',children:[{id:'he'},{id:'writeIn',form:'past'},{id:'to'},{id:'his'},{id:'parents'}],gapVisible:true,gapIndex:2},{id:'it'},{id:'be',form:'past'},{id:'clearly'},{id:'write',form:'pp'},{id:'that2',children:[{id:'he2'},{id:'would'},{id:'never'},{id:'return'}]}],
+        alternatives:[
+          [{id:'in'},{id:'the'},{id:'letter'},{id:'which',children:[{id:'he'},{id:'writeIn',form:'past'},{id:'to'},{id:'his'},{id:'parents'}],gapVisible:true,gapIndex:2},{id:'it'},{id:'be',form:'past'},{id:'clearly'},{id:'write',form:'pp'},{id:'that2',children:[{id:'he2'},{id:'would'},{id:'never'},{id:'return'}]}]
+        ],
+        hints:{focus:'文頭は「In the letter that 〜」という場所のまとまりです。主節は it was clearly written that 〜 です。',think:'関係詞 that は write の目的語で、空所は wrote の後ろです。主節の write は受動態の過去分詞 written にします。',skeleton:'in → the → letter → that［he → write（過去） → 〈letter〉 → to → his → parents］ → it → be（過去） → clearly → write（過去分詞） → that［he → would → never → return］'},
+        explanation:'that he wrote to his parents は letter を説明する関係詞節で、that は目的格です（which でも可）。主節は it was clearly written that 〜 で、write の過去分詞 written を使う受動態です。後ろの that 節が書かれていた内容を表します。'
+      },
+      {
+        id:'top-04', ja:'知識を得ることと、それを実際に使うこととの間には、大きな違いがあります。', sub:'2つの動名詞句を between 〜 and 〜 で挟みます。',
+        note:'動名詞句が2つ、between と and に挟まれる構造です。',
+        blocks:[
+          {id:'there',text:'there',pos:'adv'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'a',text:'a',pos:'article'},
+          {id:'great',text:'great',pos:'adj'},{id:'difference',text:'difference',pos:'noun'},{id:'between',text:'between',pos:'prep'},
+          {id:'grd1',text:'動名詞',type:'clause',role:'noun',clauseLabel:'動名詞句'},{id:'get',text:'get',pos:'verb',verb:true,lemma:'get'},{id:'knowledge',text:'knowledge',pos:'noun'},
+          {id:'and',text:'and',pos:'conj'},{id:'actually',text:'actually',pos:'adv'},
+          {id:'grd2',text:'動名詞',type:'clause',role:'noun',clauseLabel:'動名詞句'},{id:'use',text:'use',pos:'verb',verb:true,lemma:'use'},
+          {id:'it',text:'it',pos:'noun'},{id:'in',text:'in',pos:'prep'},{id:'practice',text:'practice',pos:'noun'},
+          {id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},{id:'know',text:'know',pos:'verb',verb:true,lemma:'know'}
+        ],
+        solution:[{id:'there'},{id:'be',person:'is'},{id:'a'},{id:'great'},{id:'difference'},{id:'between'},{id:'grd1',children:[{id:'get',form:'gerund'},{id:'knowledge'}]},{id:'and'},{id:'actually'},{id:'grd2',children:[{id:'use',form:'gerund'},{id:'it'},{id:'in'},{id:'practice'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「There is a great difference between A and B.」です。A と B に動名詞句が入ります。',think:'get は動名詞 getting、use は動名詞 using にします。2つ目の動名詞句の中は use → it → in → practice です。',skeleton:'there → be（is） → a → great → difference → between → 動名詞［get（動名詞） → knowledge］ → and → actually → 動名詞［use（動名詞） → it → in → practice］'},
+        explanation:'between getting knowledge and actually using it in practice は、2つの動名詞句を between 〜 and 〜 で挟んだ構造です。get の動名詞は語尾を重ねて getting、use の動名詞は using です。'
+      },
+      {
+        id:'top-05', ja:'その計画が成功するかどうかは、結局のところ、彼らがどれだけ早く、かつ正確に行動するかにかかっています。', sub:'名詞節 whether を主語にし、how の節を on の後ろに置きます。',
+        note:'「成功するかどうか」は whether、「どれだけ早く正確に」は how の名詞節です。',
+        blocks:[
+          {id:'whether',text:'whether',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'the',text:'the',pos:'article'},{id:'plan',text:'plan',pos:'noun'},
+          {id:'will',text:'will',pos:'aux',modal:true},{id:'succeed',text:'succeed',pos:'verb',verb:true,lemma:'succeed'},
+          {id:'in',text:'in',pos:'prep'},{id:'the2',text:'the',pos:'article'},{id:'end',text:'end',pos:'noun'},
+          {id:'depend',text:'depend',pos:'verb',verb:true,lemma:'depend'},{id:'on',text:'on',pos:'prep'},
+          {id:'how',text:'how',type:'clause',role:'noun',clauseLabel:'名詞節・疑問詞'},{id:'quickly',text:'quickly',pos:'adv'},{id:'and',text:'and',pos:'conj'},
+          {id:'accurately',text:'accurately',pos:'adv'},{id:'they',text:'they',pos:'noun'},{id:'act',text:'act',pos:'verb',verb:true,lemma:'act'},
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節'},{id:'what',text:'what',type:'clause',role:'noun',clauseLabel:'名詞節・関係代名詞',gap:'〈こと〉',gapIndex:0}
+        ],
+        solution:[{id:'whether',children:[{id:'the'},{id:'plan'},{id:'will'},{id:'succeed'}]},{id:'in'},{id:'the2'},{id:'end'},{id:'depend',person:'third'},{id:'on'},{id:'how',children:[{id:'quickly'},{id:'and'},{id:'accurately'},{id:'they'},{id:'act'}]}],
+        alternatives:[],
+        hints:{focus:'主語は「成功するかどうか」という whether の名詞節です。動詞は depends on 〜 です。',think:'whether 節は単数扱いなので depend は三人称単数 depends。how の節の中は副詞を先に置く語順です。',skeleton:'whether［the → plan → will → succeed］ → in → the → end → depend（3人称単数） → on → how［quickly → and → accurately → they → act］'},
+        explanation:'whether the plan will succeed は「その計画が成功するかどうか」という名詞節で、文の主語です。depends on how quickly and accurately they act は「彼らがどれだけ早く正確に行動するかにかかっている」という意味です。'
+      },
+      {
+        id:'top-06', ja:'彼がどれほど忙しくても、家族との時間を大切にすることを決して忘れません。', sub:'複合関係副詞 no matter how と不定詞を組み合わせます。',
+        note:'no matter how の中は「busy → he → is」の語順、although でも書き換えられます。',
+        blocks:[
+          {id:'nmh',text:'no matter how',type:'clause',role:'adv',clauseLabel:'複合関係副詞・譲歩'},{id:'busy',text:'busy',pos:'adj'},{id:'he',text:'he',pos:'noun'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'he2',text:'he',pos:'noun'},{id:'never',text:'never',pos:'adv'},
+          {id:'forget',text:'forget',pos:'verb',verb:true,lemma:'forget'},{id:'to',text:'to',type:'clause',role:'adv',clauseLabel:'不定詞句'},
+          {id:'value',text:'value',pos:'verb',verb:true,lemma:'value'},{id:'the',text:'the',pos:'article'},{id:'time',text:'time',pos:'noun'},
+          {id:'with',text:'with',pos:'prep'},{id:'his',text:'his',pos:'noun'},{id:'family',text:'family',pos:'noun'},
+          {id:'although',text:'although',type:'clause',role:'adv',clauseLabel:'譲歩の節'},{id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節'}
+        ],
+        solution:[{id:'nmh',children:[{id:'busy'},{id:'he'},{id:'be',person:'is'}]},{id:'he2'},{id:'never'},{id:'forget',person:'third'},{id:'to',children:[{id:'value'},{id:'the'},{id:'time'},{id:'with'},{id:'his'},{id:'family'}]}],
+        alternatives:[
+          [{id:'although',children:[{id:'he'},{id:'be',person:'is'},{id:'busy'}]},{id:'he2'},{id:'never'},{id:'forget',person:'third'},{id:'to',children:[{id:'value'},{id:'the'},{id:'time'},{id:'with'},{id:'his'},{id:'family'}]}]
+        ],
+        hints:{focus:'「どれほど忙しくても」は no matter how のまとまりです。中は busy → he → is の語順になります。',think:'主節は he never forgets to 〜。「大切にする」は value という動詞で表します。forget は三人称単数です。',skeleton:'no matter how［busy → he → be（is）］ → he → never → forget（3人称単数） → to［value → the → time → with → his → family］'},
+        explanation:'no matter how busy he is は「彼がどれほど忙しくても」という譲歩のまとまりで、although he is busy と書き換えられます。主節は never forgets to value 〜（〜することを決して忘れない）です。'
+      }
+    ]
+  },{
+    id:'02', title:'超長文・総合難問', wordLimit:120, questions:[
+      {
+        id:'top2-01', ja:'彼が若い頃にもっと真剣に英語を勉強していたら、今頃、海外の大学で英語を教えるという彼の長年の夢を実現できていただろう。', sub:'仮定法過去完了の中に when の節、主節に同格的な夢の内容を入れます。',
+        note:'if 節の中に過去の when 節、主節は could have realized 〜 という長文です。',
+        blocks:[
+          {id:'if',text:'if',type:'clause',role:'adv',clauseLabel:'条件の節・仮定法'},{id:'he',text:'he',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'study',text:'study',pos:'verb',verb:true,lemma:'study'},
+          {id:'English',text:'English',pos:'noun',proper:true},{id:'more',text:'more',pos:'adv'},{id:'seriously',text:'seriously',pos:'adv'},
+          {id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},{id:'heW',text:'he',pos:'noun'},{id:'beW',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'young',text:'young',pos:'adj'},
+          {id:'he2',text:'he',pos:'noun'},{id:'could',text:'could',pos:'aux',modal:true},{id:'have2',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'realize',text:'realize',pos:'verb',verb:true,lemma:'realize'},{id:'his',text:'his',pos:'noun'},{id:'long-standing',text:'long-standing',pos:'adj'},
+          {id:'dream',text:'dream',pos:'noun'},{id:'of',text:'of',pos:'prep'},{id:'teach',text:'teach',pos:'verb',verb:true,lemma:'teach'},
+          {id:'English2',text:'English',pos:'noun',proper:true},{id:'at',text:'at',pos:'prep'},{id:'a',text:'a',pos:'article'},
+          {id:'university',text:'university',pos:'noun'},{id:'abroad',text:'abroad',pos:'adv'},{id:'by',text:'by',pos:'prep'},{id:'now',text:'now',pos:'adv'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'if',children:[{id:'he'},{id:'have',form:'past'},{id:'study',form:'pp'},{id:'English'},{id:'more'},{id:'seriously'},{id:'when',children:[{id:'heW'},{id:'beW',form:'past'},{id:'young'}]}]},{id:'he2'},{id:'could'},{id:'have2'},{id:'realize',form:'pp'},{id:'his'},{id:'long-standing'},{id:'dream'},{id:'of'},{id:'teach',form:'gerund'},{id:'English2'},{id:'at'},{id:'a'},{id:'university'},{id:'abroad'},{id:'by'},{id:'now'}],
+        alternatives:[],
+        hints:{focus:'大きな骨格は仮定法過去完了「If he had studied 〜, he could have realized 〜.」です。if 節の中に when の節が入ります。',think:'study の過去分詞は studied。夢の内容は of teaching English at a university abroad と、of の後ろに動名詞を続けます。',skeleton:'if［he → have（過去） → study（過去分詞） → English → more → seriously → when［he → be（過去） → young］］ → he → could → have → realize（過去分詞） → his → long-standing → dream → of → teach（動名詞） → English → at → a → university → abroad → by → now'},
+        explanation:'仮定法過去完了の if 節の中に when he was young という過去の節が入っています。主節の dream of teaching English 〜 は「英語を教えるという夢」で、of の後ろに動名詞句が続く構造です。'
+      },
+      {
+        id:'top2-02', ja:'その古い橋の上に立って初めて、彼はこの川が何世紀にもわたって人々の暮らしを見守ってきたことに気づき、時が止まったかのように感じました。', sub:'倒置「Only when 〜 did …」と名詞節、as if の節を組み合わせます。',
+        note:'Only when 〜 の後ろは did he realize 〜 と倒置します。後半は as if の仮定法です。',
+        blocks:[
+          {id:'only',text:'only',pos:'adv'},{id:'when',text:'when',type:'clause',role:'adv',clauseLabel:'時間の節'},
+          {id:'he',text:'he',pos:'noun'},{id:'stand',text:'stand',pos:'verb',verb:true,lemma:'stand'},{id:'on',text:'on',pos:'prep'},
+          {id:'the',text:'the',pos:'article'},{id:'old',text:'old',pos:'adj'},{id:'bridge',text:'bridge',pos:'noun'},
+          {id:'do',text:'do',pos:'verb',verb:true,lemma:'do'},{id:'he2',text:'he',pos:'noun'},{id:'realize',text:'realize',pos:'verb',verb:true,lemma:'realize'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'the2',text:'the',pos:'article'},{id:'river',text:'river',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'watch',text:'watch',pos:'verb',verb:true,lemma:'watch'},{id:'over',text:'over',pos:'prep'},
+          {id:'the3',text:'the',pos:'article'},{id:'lives',text:'lives',pos:'noun'},{id:'of',text:'of',pos:'prep'},{id:'the4',text:'the',pos:'article'},
+          {id:'people',text:'people',pos:'noun'},{id:'for',text:'for',pos:'prep'},{id:'centuries',text:'centuries',pos:'noun'},
+          {id:'and',text:'and',pos:'conj'},{id:'he3',text:'he',pos:'noun'},{id:'feel',text:'feel',pos:'verb',verb:true,lemma:'feel'},
+          {id:'asif',text:'as if',type:'clause',role:'adv',clauseLabel:'様態の節・仮定法'},{id:'time',text:'time',pos:'noun'},
+          {id:'have2',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'stop',text:'stop',pos:'verb',verb:true,lemma:'stop'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'only'},{id:'when',children:[{id:'he'},{id:'stand',form:'past'},{id:'on'},{id:'the'},{id:'old'},{id:'bridge'}]},{id:'do',form:'past'},{id:'he2'},{id:'realize'},{id:'that',children:[{id:'the2'},{id:'river'},{id:'have',form:'past'},{id:'watch',form:'pp'},{id:'over'},{id:'the3'},{id:'lives'},{id:'of'},{id:'the4'},{id:'people'},{id:'for'},{id:'centuries'}]},{id:'and'},{id:'he3'},{id:'feel',form:'past'},{id:'asif',children:[{id:'time'},{id:'have2',form:'past'},{id:'stop',form:'pp'}]}],
+        alternatives:[],
+        hints:{focus:'骨格は「Only when 〜 did he realize that 〜, and he felt as if 〜.」です。Only when の後ろは倒置します。',think:'stand の過去形は stood、do の過去形 did で倒置を作ります。that 節は過去完了 had watched over 〜、as if の中も had stopped と仮定法です。',skeleton:'only → when［he → stand（過去） → on → the → old → bridge］ → do（過去） → he → realize → that［the → river → have（過去） → watch（過去分詞） → over → the → lives → of → the → people → for → centuries］ → and → he → feel（過去） → as if［time → have（過去） → stop（過去分詞）］'},
+        explanation:'Only when he stood on the old bridge did he realize 〜 は、Only＋副詞節を文頭に置く倒置構文です。as if time had stopped は「時が止まったかのように」という仮定法の様態の節です。節が3つ入る長文なので、外側から順に組み立てましょう。'
+      },
+      {
+        id:'top2-03', ja:'その病院には彼ほど経験豊かな医者はほとんどいないので、彼が下す判断は、若い医師たちにとって何よりも貴重な指針となります。', sub:'理由の節の中に比較表現、主節に関係詞節を入れます。',
+        note:'as experienced as he は同等比較、that he makes は判断を説明する関係詞節です。',
+        blocks:[
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'},{id:'there',text:'there',pos:'adv'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'few',text:'few',pos:'adj'},{id:'doctors',text:'doctors',pos:'noun'},
+          {id:'as1',text:'as',pos:'adv'},{id:'experienced',text:'experienced',pos:'adj'},{id:'as2',text:'as',pos:'conj'},{id:'he',text:'he',pos:'noun'},
+          {id:'in',text:'in',pos:'prep'},{id:'theH',text:'the',pos:'article'},{id:'hospital',text:'hospital',pos:'noun'},
+          {id:'the',text:'the',pos:'article'},{id:'decisions',text:'decisions',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈decisions〉',gapIndex:2},
+          {id:'he2',text:'he',pos:'noun'},{id:'make',text:'make',pos:'verb',verb:true,lemma:'make'},
+          {id:'become',text:'become',pos:'verb',verb:true,lemma:'become'},{id:'more',text:'more',pos:'adv'},{id:'valuable',text:'valuable',pos:'adj'},
+          {id:'than',text:'than',pos:'prep'},{id:'anything',text:'anything',pos:'noun'},{id:'else',text:'else',pos:'adv'},
+          {id:'for',text:'for',pos:'prep'},{id:'young',text:'young',pos:'adj'},{id:'doctors2',text:'doctors',pos:'noun'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈decisions〉',gapIndex:2}
+        ],
+        solution:[{id:'because',children:[{id:'there'},{id:'be',person:'are'},{id:'few'},{id:'doctors'},{id:'as1'},{id:'experienced'},{id:'as2'},{id:'he'},{id:'in'},{id:'theH'},{id:'hospital'}]},{id:'the'},{id:'decisions'},{id:'that',children:[{id:'he2'},{id:'make',person:'third'}],gapVisible:true,gapIndex:2},{id:'become'},{id:'more'},{id:'valuable'},{id:'than'},{id:'anything'},{id:'else'},{id:'for'},{id:'young'},{id:'doctors2'}],
+        alternatives:[
+          [{id:'because',children:[{id:'there'},{id:'be',person:'are'},{id:'few'},{id:'doctors'},{id:'as1'},{id:'experienced'},{id:'as2'},{id:'he'},{id:'in'},{id:'theH'},{id:'hospital'}]},{id:'the'},{id:'decisions'},{id:'which',children:[{id:'he2'},{id:'make',person:'third'}],gapVisible:true,gapIndex:2},{id:'become'},{id:'more'},{id:'valuable'},{id:'than'},{id:'anything'},{id:'else'},{id:'for'},{id:'young'},{id:'doctors2'}]
+        ],
+        hints:{focus:'骨格は「Because there are few doctors as 〜 as he in the hospital, the decisions that he makes become 〜.」です。',think:'because の節は there are few doctors 〜 という存在の文です。that の節は decisions を説明し、make の目的語が空所です。decisions は複数なので become は原形です。',skeleton:'because［there → be（are） → few → doctors → as → experienced → as → he → in → the → hospital］ → the → decisions → that［he → make → 〈decisions〉］ → become → more → valuable → than → anything → else → for → young → doctors'},
+        explanation:'because の節の中に as experienced as he（彼ほど経験豊かな）という同等比較が入っています。主節の that he makes は decisions を説明する目的格の関係詞節で、which でも置き換えられます。'
+      },
+      {
+        id:'top2-04', ja:'彼は後になって、友人の援助がなかったら、この研究を期限内に完成させることは決してできなかっただろうと認めました。', sub:'強調構文の中に名詞節、その中に「without 〜」の条件表現を入れます。',
+        note:'It was only later that 〜 という強調構文の中に、さらに that 節が入る二重構造です。',
+        blocks:[
+          {id:'it',text:'it',pos:'noun'},{id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'only',text:'only',pos:'adv'},{id:'later',text:'later',pos:'adv'},
+          {id:'that1',text:'that',type:'clause',role:'noun',clauseLabel:'強調構文・that'},{id:'he',text:'he',pos:'noun'},
+          {id:'admit',text:'admit',pos:'verb',verb:true,lemma:'admit'},
+          {id:'that2',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'without',text:'without',pos:'prep'},
+          {id:'the',text:'the',pos:'article'},{id:'help',text:'help',pos:'noun'},{id:'of',text:'of',pos:'prep'},
+          {id:'his',text:'his',pos:'noun'},{id:'friend',text:'friend',pos:'noun'},{id:'he2',text:'he',pos:'noun'},
+          {id:'could',text:'could',pos:'aux',modal:true},{id:'never',text:'never',pos:'adv'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'complete',text:'complete',pos:'verb',verb:true,lemma:'complete'},{id:'the2',text:'the',pos:'article'},{id:'research',text:'research',pos:'noun'},
+          {id:'by',text:'by',pos:'prep'},{id:'the3',text:'the',pos:'article'},{id:'deadline',text:'deadline',pos:'noun'},
+          {id:'because',text:'because',type:'clause',role:'adv',clauseLabel:'理由の節'}
+        ],
+        solution:[{id:'it'},{id:'be',form:'past'},{id:'only'},{id:'later'},{id:'that1',children:[{id:'he'},{id:'admit',form:'past'},{id:'that2',children:[{id:'without'},{id:'the'},{id:'help'},{id:'of'},{id:'his'},{id:'friend'},{id:'he2'},{id:'could'},{id:'never'},{id:'have'},{id:'complete',form:'pp'},{id:'the2'},{id:'research'},{id:'by'},{id:'the3'},{id:'deadline'}]}]}],
+        alternatives:[],
+        hints:{focus:'骨格は強調構文「It was only later that he admitted that 〜.」です。admit の後ろの that 節が認めた内容です。',think:'内容の that 節は without the help of his friend（友人の援助がなかったら）で始まり、could never have completed 〜 と仮定法の形になります。',skeleton:'it → be（過去） → only → later → that［he → admit（過去） → that［without → the → help → of → his → friend → he → could → never → have → complete（過去分詞） → the → research → by → the → deadline］］'},
+        explanation:'It was only later that 〜 は「〜したのは後になってからだった」という強調構文です。内側の that 節では、without 〜 が条件を表し、could never have completed が仮定法過去完了の意味を表しています。'
+      },
+      {
+        id:'top2-05', ja:'その小説は、19世紀に書かれたにもかかわらず、現代の読者が直面する問題を、まるで今日書かれたかのように鮮やかに描いています。', sub:'非制限の関係詞節、関係詞節、as if の仮定法を1文に組み合わせます。',
+        note:'節が3つ入る長文です。which の節、that の節、as if の節を順に置きます。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'novel',text:'novel',pos:'noun'},
+          {id:'which',text:'which',type:'clause',role:'adj',clauseLabel:'関係詞・主格（非制限）',gap:'〈novel〉',gapIndex:0},
+          {id:'beW',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'writeW',text:'write',pos:'verb',verb:true,lemma:'write'},
+          {id:'in',text:'in',pos:'prep'},{id:'theW',text:'the',pos:'article'},{id:'nineteenth',text:'nineteenth',pos:'adj'},{id:'century',text:'century',pos:'noun'},
+          {id:'describe',text:'describe',pos:'verb',verb:true,lemma:'describe'},{id:'the2',text:'the',pos:'article'},{id:'problems',text:'problems',pos:'noun'},
+          {id:'that',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈problems〉',gapIndex:3},
+          {id:'modern',text:'modern',pos:'adj'},{id:'readers',text:'readers',pos:'noun'},{id:'face',text:'face',pos:'verb',verb:true,lemma:'face'},
+          {id:'as',text:'as',pos:'adv'},{id:'vividly',text:'vividly',pos:'adv'},
+          {id:'asif',text:'as if',type:'clause',role:'adv',clauseLabel:'様態の節・仮定法'},{id:'it',text:'it',pos:'noun'},
+          {id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'beA',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'writeA',text:'write',pos:'verb',verb:true,lemma:'write'},
+          {id:'today',text:'today',pos:'adv'},
+          {id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈novel〉',gapIndex:0}
+        ],
+        solution:[{id:'the'},{id:'novel'},{id:'which',children:[{id:'beW',form:'past'},{id:'writeW',form:'pp'},{id:'in'},{id:'theW'},{id:'nineteenth'},{id:'century'}],gapVisible:true,gapIndex:0},{id:'describe',person:'third'},{id:'the2'},{id:'problems'},{id:'that',children:[{id:'modern'},{id:'readers'},{id:'face'}],gapVisible:true,gapIndex:3},{id:'as'},{id:'vividly'},{id:'asif',children:[{id:'it'},{id:'have',form:'past'},{id:'beA',form:'pp'},{id:'writeA',form:'pp'},{id:'today'}]}],
+        alternatives:[],
+        hints:{focus:'主節は「The novel describes the problems 〜.」です。novel の後ろに which の節、problems の後ろに that の節、最後に as if の節が続きます。',think:'which の節は was written（受動態の過去）。that は face の目的語で空所は節の最後です。as if の中は had been written と仮定法過去完了の受動態です。',skeleton:'the → novel → which［〈novel〉 → be（過去） → write（過去分詞） → in → the → nineteenth → century］ → describe（3人称単数） → the → problems → that［modern → readers → face → 〈problems〉］ → as → vividly → as if［it → have（過去） → be（過去分詞） → write（過去分詞） → today］'},
+        explanation:'which was written in the nineteenth century は非制限用法の関係詞節、that modern readers face は problems を説明する目的格の関係詞節です。as if it had been written today は「まるで今日書かれたかのように」という仮定法の表現です。'
+      },
+      {
+        id:'top2-06', ja:'彼がその職を辞めた本当の理由は、誰にも明かされなかったが、彼を知る人々は皆、彼が長年抱えてきた健康上の問題が関係しているのではないかと推測していました。', sub:'関係副詞 why、関係詞 who、その中にさらに that の関係詞節が入る最長文です。',
+        note:'節の中に節が入る三重構造を含む、このセット最長の問題です。',
+        blocks:[
+          {id:'the',text:'the',pos:'article'},{id:'real',text:'real',pos:'adj'},{id:'reason',text:'reason',pos:'noun'},
+          {id:'why',text:'why',type:'clause',role:'adj',clauseLabel:'関係副詞・理由',gap:'〈reason〉',gapIndex:0},
+          {id:'he',text:'he',pos:'noun'},{id:'leave',text:'leave',pos:'verb',verb:true,lemma:'leave'},{id:'his',text:'his',pos:'noun'},{id:'job',text:'job',pos:'noun'},
+          {id:'be',text:'be',pos:'aux',verb:true,lemma:'be'},{id:'never',text:'never',pos:'adv'},{id:'reveal',text:'reveal',pos:'verb',verb:true,lemma:'reveal'},
+          {id:'to',text:'to',pos:'prep'},{id:'anyone',text:'anyone',pos:'noun'},{id:'but',text:'but',pos:'conj'},
+          {id:'everyone',text:'everyone',pos:'noun'},
+          {id:'who',text:'who',type:'clause',role:'adj',clauseLabel:'関係詞・主格',gap:'〈everyone〉',gapIndex:0},
+          {id:'know',text:'know',pos:'verb',verb:true,lemma:'know'},{id:'him',text:'him',pos:'noun'},
+          {id:'guess',text:'guess',pos:'verb',verb:true,lemma:'guess'},
+          {id:'that',text:'that',type:'clause',role:'noun',clauseLabel:'名詞節・接続詞'},{id:'the2',text:'the',pos:'article'},
+          {id:'health',text:'health',pos:'adj'},{id:'problem',text:'problem',pos:'noun'},
+          {id:'that2',text:'that',type:'clause',role:'adj',clauseLabel:'関係詞・目的格',gap:'〈problem〉',gapIndex:5},
+          {id:'he2',text:'he',pos:'noun'},{id:'have',text:'have',pos:'verb',verb:true,lemma:'have'},{id:'carry',text:'carry',pos:'verb',verb:true,lemma:'carry'},
+          {id:'for',text:'for',pos:'prep'},{id:'years',text:'years',pos:'noun'},
+          {id:'might',text:'might',pos:'aux',modal:true},{id:'have2',text:'have',pos:'verb',verb:true,lemma:'have'},
+          {id:'something',text:'something',pos:'noun'},{id:'to2',text:'to',pos:'prep'},{id:'do',text:'do',pos:'verb',verb:true,lemma:'do'},
+          {id:'with',text:'with',pos:'prep'},{id:'it',text:'it',pos:'noun'},
+          {id:'thatR',text:'that',type:'clause',role:'adj',clauseLabel:'関係副詞・理由',gap:'〈reason〉',gapIndex:0}
+        ],
+        solution:[{id:'the'},{id:'real'},{id:'reason'},{id:'why',children:[{id:'he'},{id:'leave',form:'past'},{id:'his'},{id:'job'}],gapVisible:true,gapIndex:0},{id:'be',form:'past'},{id:'never'},{id:'reveal',form:'pp'},{id:'to'},{id:'anyone'},{id:'but'},{id:'everyone'},{id:'who',children:[{id:'know',form:'past'},{id:'him'}],gapVisible:true,gapIndex:0},{id:'guess',form:'past'},{id:'that',children:[{id:'the2'},{id:'health'},{id:'problem'},{id:'that2',children:[{id:'he2'},{id:'have',form:'past'},{id:'carry',form:'pp'},{id:'for'},{id:'years'}],gapVisible:true,gapIndex:5},{id:'might'},{id:'have2'},{id:'something'},{id:'to2'},{id:'do'},{id:'with'},{id:'it'}]}],
+        alternatives:[
+          [{id:'the'},{id:'real'},{id:'reason'},{id:'thatR',children:[{id:'he'},{id:'leave',form:'past'},{id:'his'},{id:'job'}],gapVisible:true,gapIndex:0},{id:'be',form:'past'},{id:'never'},{id:'reveal',form:'pp'},{id:'to'},{id:'anyone'},{id:'but'},{id:'everyone'},{id:'who',children:[{id:'know',form:'past'},{id:'him'}],gapVisible:true,gapIndex:0},{id:'guess',form:'past'},{id:'that',children:[{id:'the2'},{id:'health'},{id:'problem'},{id:'that2',children:[{id:'he2'},{id:'have',form:'past'},{id:'carry',form:'pp'},{id:'for'},{id:'years'}],gapVisible:true,gapIndex:5},{id:'might'},{id:'have2'},{id:'something'},{id:'to2'},{id:'do'},{id:'with'},{id:'it'}]}]
+        ],
+        hints:{focus:'骨格は2文つながりです。「The real reason why 〜 was never revealed 〜, but everyone who 〜 guessed that 〜.」',think:'that 節の中に、problem を説明する関係詞節 that he had carried for years が入ります。空所は carried の後ろではなく、節の構造の最後（目的語の位置）です。might have something to do with it は「関係があるかもしれない」というまとまりです。',skeleton:'the → real → reason → why［〈reason〉 → he → leave（過去） → his → job］ → be（過去） → never → reveal（過去分詞） → to → anyone → but → everyone → who［〈everyone〉 → know（過去） → him］ → guess（過去） → that［the → health → problem → that［he → have（過去） → carry（過去分詞） → for → years → 〈problem〉］ → might → have → something → to → do → with → it］'},
+        explanation:'the reason why 〜 は理由の関係副詞の節です（that でも可）。主節の that 節の中に、problem を説明する目的格の関係詞節が入る三重構造になっています。have something to do with 〜 は「〜と関係がある」という重要表現です。'
+      }
+    ]
+  }]}
+};
+
+const POS_META={
+  noun:{label:'名詞相当',cls:'pos-noun',color:'var(--noun)'},verb:{label:'動詞',cls:'pos-verb',color:'var(--verb)'},adj:{label:'形容詞相当',cls:'pos-adj',color:'var(--adj)'},
+  adv:{label:'副詞系',cls:'pos-adv',color:'var(--adv)'},aux:{label:'助動詞・be動詞',cls:'pos-aux',color:'var(--aux)'},prep:{label:'前置詞',cls:'pos-prep',color:'var(--prep)'},article:{label:'冠詞',cls:'pos-article',color:'var(--article)'},
+  conj:{label:'接続詞',cls:'pos-conj',color:'#7d9b76'}
+};
+const POS_ORDER=['noun','verb','adj','adv','aux','prep','article','conj'];
+const FORM_ORDER=['base','past','pp','participle','gerund'];
+const FORM_LABEL={base:'原形',past:'過去形',pp:'過去分詞',participle:'現在分詞',gerund:'動名詞'};
+const PERSON_LABEL={base:'原形',third:'三単現',am:'am',is:'is',are:'are'};
+const IRREGULAR={be:{past:'was',pp:'been',participle:'being',gerund:'being'},run:{past:'ran',pp:'run',participle:'running',gerund:'running'},meet:{past:'met',pp:'met',participle:'meeting',gerund:'meeting'},speak:{past:'spoke',pp:'spoken',participle:'speaking',gerund:'speaking'},swim:{past:'swam',pp:'swum',participle:'swimming',gerund:'swimming'},have:{past:'had',pp:'had',participle:'having',gerund:'having'},go:{past:'went',pp:'gone',participle:'going',gerund:'going'},write:{past:'wrote',pp:'written',participle:'writing',gerund:'writing'},read:{past:'read',pp:'read',participle:'reading',gerund:'reading'},see:{past:'saw',pp:'seen',participle:'seeing',gerund:'seeing'},make:{past:'made',pp:'made',participle:'making',gerund:'making'},know:{past:'knew',pp:'known',participle:'knowing',gerund:'knowing'},become:{past:'became',pp:'become',participle:'becoming',gerund:'becoming'},choose:{past:'chose',pp:'chosen',participle:'choosing',gerund:'choosing'},think:{past:'thought',pp:'thought',participle:'thinking',gerund:'thinking'},do:{past:'did',pp:'done',participle:'doing',gerund:'doing'},find:{past:'found',pp:'found',participle:'finding',gerund:'finding'},leave:{past:'left',pp:'left',participle:'leaving',gerund:'leaving'},catch:{past:'caught',pp:'caught',participle:'catching',gerund:'catching'},begin:{past:'began',pp:'begun',participle:'beginning',gerund:'beginning'},stand:{past:'stood',pp:'stood',participle:'standing',gerund:'standing'},feel:{past:'felt',pp:'felt',participle:'feeling',gerund:'feeling'},admit:{past:'admitted',pp:'admitted',participle:'admitting',gerund:'admitting'}};
+function regularPast(v){if(v.endsWith('e'))return v+'d';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ied';if(/^[^aeiou]*[aeiou][^aeiou]$/.test(v)&&v.length<=4)return v+v.slice(-1)+'ed';return v+'ed';}
+function regularIng(v){if(v==='be')return'being';if(v.endsWith('ie'))return v.slice(0,-2)+'ying';if(v.endsWith('e')&&!v.endsWith('ee'))return v.slice(0,-1)+'ing';if(/^[^aeiou]*[aeiou][^aeiou]$/.test(v)&&v.length<=4)return v+v.slice(-1)+'ing';return v+'ing';}
+function thirdPerson(v){if(v==='be')return'is';if(v==='have')return'has';if(v==='do')return'does';if(v==='go')return'goes';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';if(/(s|sh|ch|x|z|o)$/.test(v))return v+'es';return v+'s';}
+function formSurface(node,b){const lemma=b.lemma||b.text;if(b.modal)return b.text;if(b.lemma==='be'&&node.form==='base'){if(node.person==='am')return'am';if(node.person==='is')return'is';if(node.person==='are')return'are';return'be';}if(node.form==='base')return node.person==='third'?thirdPerson(lemma):lemma;if(IRREGULAR[lemma]?.[node.form])return IRREGULAR[lemma][node.form];if(node.form==='past'||node.form==='pp')return regularPast(lemma);if(node.form==='participle'||node.form==='gerund')return regularIng(lemma);return lemma;}
+function colorClass(b,node){if(b.type==='clause')return `role-${b.role||'adj'}`;if(b.verb&&node?.form==='gerund')return'pos-noun';if(b.verb&&b.lemma==='be')return'pos-aux';if(b.verb)return'pos-verb';return `pos-${b.pos||'noun'}`;}
+function currentWordCount(nodes){let n=0;for(const node of nodes){const b=getBlock(node.blockId);if(!b)continue;n++;if(b.type==='clause')n+=currentWordCount(node.children||[]);}return n;}
+function flattenWords(nodes){const out=[];for(const node of nodes){const b=getBlock(node.blockId);if(!b)continue;if(b.type==='clause'){out.push(b.text);out.push(...flattenWords(node.children||[]));}else if(b.verb)out.push(formSurface(node,b));else out.push(b.text);}return out;}
+function prettySentence(words,question){if(!words.length)return'';let s=words.join(' ');s=s.charAt(0).toUpperCase()+s.slice(1);s=s.replace(/\s+([,.!?;:])/g,'$1');if(!/[.!?]$/.test(s))s+=question?'?':'.';return s;}
+function capFirst(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function deepClone(x){return JSON.parse(JSON.stringify(x));}
+
+const FREE_CATALOG=[];
+function addFree(id,text,pos,extra={}){FREE_CATALOG.push({id,text,pos,...extra});}
+'boy girl dog teacher book brother sister mother father friend student people music language French Kyoto Tokyo school city desk house garden question answer idea reason way time day night story picture job work car bookshop' .split(' ').forEach((w,i)=>addFree('fn'+i,w,'noun',{proper:['French','Kyoto','Tokyo'].includes(w)}));
+['I','you','he','she','we','they','us','me','him','her','it','them','someone','everyone'].forEach((w,i)=>addFree('fp'+i,w,'noun'));
+['accept','be','have','do','run','like','speak','live','swim','help','read','write','know','make','see','find','study','work','play','visit','choose','think','go','come','learn','remember','understand','explain','believe','need','look','wait','build','bring','open','close','use','say','take','give','become','leave','meet'].forEach((w,i)=>addFree('fv'+i,w,w==='be'?'aux':'verb',{verb:true,lemma:w}));
+['can','could','will','would','should','may','might','must','shall'].forEach((w,i)=>addFree('fa'+i,w,'aux',{modal:true}));
+['kind','friendly','important','useful','happy','difficult','interesting','necessary','beautiful','careful','young','old','new','same','different','possible'].forEach((w,i)=>addFree('fadj'+i,w,'adj'));
+['here','there','often','quickly','carefully','yesterday','today','already','always','sometimes','never','slowly','well','very','too'].forEach((w,i)=>addFree('fadv'+i,w,'adv'));
+['in','on','at','by','for','from','with','without','about','of','under','over','through','after','before','between','near','into','around'].forEach((w,i)=>addFree('fprep'+i,w,'prep'));
+['a','an','the'].forEach((w,i)=>addFree('fart'+i,w,'article'));
+[
+ ['who','adj','関係詞・主格','〈先行詞〉'],['which','adj','関係詞・主格','〈先行詞〉'],['that','adj','関係詞','〈先行詞〉'],['whose','adj','関係詞・所有格','〈先行詞 の〉'],
+ ['where','adj','関係副詞・場所','〈場所〉'],['when','adj','関係副詞・時','〈時〉'],['why','adj','関係副詞・理由','〈reason〉'],
+ ['what','noun','名詞節・関係代名詞','〈もの・こと〉'],['whoever','noun','複合関係詞・名詞節','〈人〉'],['whatever','noun','複合関係詞・名詞節','〈もの〉'],['whichever','noun','複合関係詞・名詞節','〈どれでも〉'],
+ ['because','adv','理由の節',''],['if','adv','条件の節',''],['although','adv','譲歩の節',''],['to','adv','不定詞句',''],['動名詞','noun','動名詞句',''],['分詞句','adj','分詞句',''],['than','adv','比較のまとまり','']
+].forEach(([w,role,label,gap],i)=>addFree('fc'+i,w,'clause',{type:'clause',role,clauseLabel:label,gap:gap||undefined,gapIndex:0}));
+
+const STORAGE_KEY='tapit_block_workshop_rebuild_v1';
+let saved={drafts:{prompt:{},free:[]},notes:'',completedSets:[],lastMode:'prompt'};
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);saved={...saved,...parsed,drafts:{prompt:{...(parsed.drafts?.prompt||{})},free:parsed.drafts?.free||[]}};}}catch(e){console.warn('localStorage unavailable',e);}
+// 自作ブロック（自由工作）を保存データから復元
+if(Array.isArray(saved.customBlocks))for(const b of saved.customBlocks){if(b&&b.id&&b.text&&!FREE_CATALOG.some(x=>x.id===b.id))FREE_CATALOG.push(b);}
+let selectedLevel='beginner',selectedSetId='03',currentQuestionIndex=0,mode='prompt',tree=[],drawerMorph=saved.drawerMorph||{},freePage=0,freeSearch='',freeFilter='all';
+let undoStack=[],redoStack=[],hintStage=0,answered=false,currentFeedback=null,dragPending=null,dragState=null,hoverSlot=null,toastTimer=null,nidCounter=1,focusNodeId=null,dragPoint=null,dragAutoScrollRAF=0;
+const $=id=>document.getElementById(id);
+function activeSet(){return LEVELS[selectedLevel].sets.find(s=>s.id===selectedSetId)||null;}
+function currentQuestion(){return activeSet()?.questions[currentQuestionIndex]||null;}
+function getBlock(id){if(mode==='free')return FREE_CATALOG.find(b=>b.id===id)||currentQuestion()?.blocks.find(b=>b.id===id);return currentQuestion()?.blocks.find(b=>b.id===id);}
+function questionKey(){return `${selectedLevel}::${selectedSetId}::${currentQuestion()?.id||'none'}`;}
+function saveAll(){saved.drawerMorph=drawerMorph;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));}catch(e){toast('保存できません。ブラウザの保存容量を確認してください。');}}
+function saveDraft(){if(mode==='free')saved.drafts.free=deepClone(tree);else if(currentQuestion())saved.drafts.prompt[questionKey()]=deepClone(tree);saved.lastMode=mode;saveAll();}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2500);}
+function makeNode(blockId,sourceState){const b=getBlock(blockId);const m=sourceState||drawerMorph[blockId]||{};return{nid:'n'+(nidCounter++),blockId,children:[],form:m.form||'base',person:m.person||'base',gapVisible:b?.type==='clause'&&!!b.gap,gapIndex:b?.gapIndex||0,collapsed:false,widened:false};}
+function createFromSolution(spec){const n=makeNode(spec.id,{form:spec.form,person:spec.person});n.form=spec.form||'base';n.person=spec.person||'base';n.gapVisible=spec.gapVisible!==undefined?spec.gapVisible:(getBlock(spec.id)?.type==='clause'&&!!getBlock(spec.id).gap);n.gapIndex=spec.gapIndex??getBlock(spec.id)?.gapIndex??0;n.children=(spec.children||[]).map(createFromSolution);return n;}
+function treeFromSolution(sol){return sol.map(createFromSolution);}
+function persistHistory(before){undoStack.push(deepClone(before));if(undoStack.length>80)undoStack.shift();redoStack=[];saveDraft();updateBottomButtons();}
+function resetHistory(){undoStack=[];redoStack=[];updateBottomButtons();}
+function nodeDepth(nodes,depth=0){let m=depth;for(const n of nodes){if(n.children?.length)m=Math.max(m,nodeDepth(n.children,depth+1));else if(getBlock(n.blockId)?.type==='clause')m=Math.max(m,depth+1);}return m;}
+function findArrayByParent(nodes,parentId){if(parentId==='root')return nodes;for(const n of nodes){if(n.nid===parentId&&getBlock(n.blockId)?.type==='clause')return n.children||(n.children=[]);const found=findArrayByParent(n.children||[],parentId);if(found)return found;}return null;}
+function findParent(nodes,nid,parentId='root'){const arr=nodes;for(let i=0;i<arr.length;i++){if(arr[i].nid===nid)return{array:arr,index:i,parentId};const f=findParent(arr[i].children||[],nid,arr[i].nid);if(f)return f;}return null;}
+function findNode(nodes,nid){for(const n of nodes){if(n.nid===nid)return n;const f=findNode(n.children||[],nid);if(f)return f;}return null;}
+function hasDescendant(node,nid){if(node.nid===nid)return true;return(node.children||[]).some(c=>hasDescendant(c,nid));}
+function countClauseDepth(nodes,base=0){let max=base;for(const n of nodes){const b=getBlock(n.blockId);if(b?.type==='clause')max=Math.max(max,countClauseDepth(n.children||[],base+1));}return max;}
+function currentLimit(){return mode==='free'?80:(activeSet()?.wordLimit||36);}
+function updatePreview(){const words=flattenWords(tree);const count=currentWordCount(tree);$('wordCount').textContent=`${count} / ${currentLimit()}語`;$('previewText').innerHTML=words.length?escapeHTML(prettySentence(words,currentQuestion()?.ja?.includes('か。'))):'<div class="empty-diagram"><span>主語</span> ↓ <span>動詞</span></div>';}
+function drawerGroupFor(b){if(b.type==='clause'){const l=b.clauseLabel||'';if(l.includes('動名詞'))return'noun';if(l.includes('分詞'))return'adj';if(l.includes('不定詞'))return'adv';return'conj';}if(b.verb&&b.lemma==='be')return'aux';if(b.verb)return'verb';return b.pos||'noun';}
+function setStyleClass(el,b,node){el.classList.add(colorClass(b,node));}
+function morphLabel(node,b){return FORM_LABEL[node.form]||'原形';}
+function personLabel(node,b){if(b.lemma==='be')return node.person==='base'?'be':node.person;return node.person==='third'?'三単現':'原形';}
+function renderMorphTools(b,node,scope,blockId,nodeId){if(!b.verb||b.modal)return'';const state=node||drawerMorph[blockId]||{form:'base',person:'base'};const personBtn=state.form==='base'?`<button class="block-action morph" type="button" data-action="person" data-scope="${scope}" data-block="${escapeHTML(blockId||'')}" data-nid="${escapeHTML(nodeId||'')}">人称 ${escapeHTML(personLabel(state,b))}</button>`:'';return `<button class="block-action morph" type="button" data-action="form" data-scope="${scope}" data-block="${escapeHTML(blockId||'')}" data-nid="${escapeHTML(nodeId||'')}">形 ${escapeHTML(morphLabel(state,b))}</button>${personBtn}`;}
+function renderDrawerItem(b){const state=drawerMorph[b.id]||{form:'base',person:'base'};const fake={...state};const colorNode=b.verb?fake:null;const cls=colorClass(b,colorNode);const face=b.verb?formSurface(fake,b):b.text;const el=document.createElement('div');el.className='drawer-item';el.innerHTML=`<button type="button" class="drag-handle" title="つかんで作業台へドラッグ" data-drag-kind="drawer" data-block-id="${escapeHTML(b.id)}" aria-label="${escapeHTML(face)}をドラッグ">⠿</button><span class="drawer-word ${cls}${b.type==='clause'?' clause-face':''}" style="--fill:var(--${cls.replace('pos-','').replace('role-','')});--edge:var(--${cls.replace('pos-','').replace('role-','')}-edge)">${escapeHTML(face)}</span><span class="mini-tools">${renderMorphTools(b,state,'drawer',b.id,'')}</span>${b.type==='clause'?`<span class="drawer-sub">${escapeHTML(b.clauseLabel||'節')}</span>`:''}${b.custom?`<button class="block-action" type="button" data-action="delete-custom" data-block="${escapeHTML(b.id)}" title="自作ブロックを削除">✕</button>`:''}`;return el;}
+function renderQuestionDrawer(){const q=currentQuestion();$('drawerCaption').textContent='このお題で使うブロック';$('freeTools').classList.add('hidden');$('freePages').classList.add('hidden');const root=$('drawerContent');root.innerHTML='';if(!q)return;const groups={};for(const b of q.blocks){const key=drawerGroupFor(b);(groups[key]??=[]).push(b);}for(const key of POS_ORDER){if(!groups[key]?.length)continue;const meta=POS_META[key];const sec=document.createElement('section');sec.className='drawer-category';sec.innerHTML=`<div class="category-title"><span class="category-dot" style="--cat:${meta.color}"></span>${meta.label}</div>`;const list=document.createElement('div');list.className='drawer-list';groups[key].forEach(b=>list.append(renderDrawerItem(b)));sec.append(list);root.append(sec);} }
+function renderFreeDrawer(){ $('drawerCaption').textContent='全ブロック・80語まで';$('freeTools').classList.remove('hidden');$('freePages').classList.remove('hidden');const root=$('drawerContent');root.innerHTML='';const q=freeSearch.toLowerCase().trim();const filtered=FREE_CATALOG.filter(b=>{const group=drawerGroupFor(b);return(freeFilter==='all'||group===freeFilter)&&(b.text.toLowerCase().includes(q)||(b.clauseLabel||'').toLowerCase().includes(q));});const pageSize=16;const pages=Math.max(1,Math.ceil(filtered.length/pageSize));freePage=Math.min(freePage,pages-1);const items=filtered.slice(freePage*pageSize,(freePage+1)*pageSize);const groups={};for(const b of items){const key=drawerGroupFor(b);(groups[key]??=[]).push(b);}for(const key of POS_ORDER){if(!groups[key]?.length)continue;const meta=POS_META[key],sec=document.createElement('section');sec.className='drawer-category';sec.innerHTML=`<div class="category-title"><span class="category-dot" style="--cat:${meta.color}"></span>${meta.label}</div>`;const list=document.createElement('div');list.className='drawer-list';groups[key].forEach(b=>list.append(renderDrawerItem(b)));sec.append(list);root.append(sec);}if(!items.length)root.innerHTML='<div class="drop-hint">該当するブロックがありません。</div>';$('pageLabel').textContent=`${freePage+1} / ${pages}`;$('prevPage').disabled=freePage===0;$('nextPage').disabled=freePage>=pages-1;}
+function slotMarkup(parentId,index,depth){const parentName=parentId==='root'?'文全体':(getBlock(findNode(tree,parentId)?.blockId)?.text||'囲い')+' の内側';return `<div class="insert-slot" data-parent-id="${escapeHTML(parentId)}" data-index="${index}" data-depth="${depth}" data-tooltip="${escapeHTML(parentName)}・${index+1}番目に入れる"></div>`;}
+function renderGap(node,parentId,index){const b=getBlock(node.blockId);if(!node.gapVisible||!b?.gap)return'';return `<div class="gap-placeholder" data-gap-parent="${escapeHTML(parentId)}" data-gap-nid="${escapeHTML(node.nid)}"><button type="button" class="drag-handle" title="空所を囲いの内側で移動" data-drag-kind="gap" data-gap-parent="${escapeHTML(parentId)}" data-gap-nid="${escapeHTML(node.nid)}">⠿</button><span>${escapeHTML(b.gap)}</span><button type="button" data-action="remove-gap" data-nid="${escapeHTML(node.nid)}" aria-label="空所を消す">×</button></div>`;}
+function renderSequence(nodes,parentId='root',depth=0){let html='<div class="stack-list'+(parentId==='root'?' root-stack':'')+'" data-stack-parent="'+escapeHTML(parentId)+'">';const owner=parentId==='root'?null:findNode(tree,parentId);for(let i=0;i<=nodes.length;i++){if(owner&&owner.gapVisible&&owner.gapIndex===i)html+=renderGap(owner,parentId,i);html+=slotMarkup(parentId,i,depth);if(i===nodes.length)break;html+=renderNode(nodes[i],parentId,i,depth);}html+='</div>';return html;}
+function renderNode(node,parentId,index,depth){const b=getBlock(node.blockId);if(!b)return'';const cls=colorClass(b,node);const firstHere=parentId==='root'&&index===0;if(b.type==='clause'){
+  const buttons=`<button class="block-action delete" data-action="delete" data-nid="${node.nid}" type="button">削除</button><button class="block-action" data-action="collapse" data-nid="${node.nid}" type="button">${node.collapsed?'展開':'折りたたむ'}</button><button class="block-action" data-action="widen" data-nid="${node.nid}" type="button">${node.widened?'幅を戻す':'内側を広く見る'}</button><button class="block-action" data-action="unwrap" data-nid="${node.nid}" type="button">解除</button>${b.gap?`<button class="block-action" data-action="restore-gap" data-nid="${node.nid}" type="button">空所</button>`:''}`;
+  return `<div class="clause-block ${cls} ${node.collapsed?'collapsed':''} ${node.widened?'widened':''}" data-nid="${node.nid}" data-parent-id="${parentId}"><div class="clause-head"><button type="button" class="drag-handle" data-drag-kind="bench" data-nid="${node.nid}" title="この囲いから下のブロックをまとめて移動">⠿</button><div class="clause-heading"><strong class="clause-word">${escapeHTML(firstHere?capFirst(b.text):b.text)}</strong><span class="clause-class">${escapeHTML(b.clauseLabel||'節のまとまり')}</span></div><div class="block-actions">${buttons}</div></div><div class="clause-inner">${renderSequence(node.children||[],node.nid,depth+1)}</div><div class="clause-base"></div></div>`;
+ }
+ const clsLabel=POS_META[b.verb&&node.form==='gerund'?'noun':(b.verb&&b.lemma==='be'?'aux':b.verb?'verb':b.pos)]?.label||'ブロック';
+ return `<div class="placed-block ${cls}" data-nid="${node.nid}" data-parent-id="${parentId}"><div class="block-bar"><button type="button" class="drag-handle" data-drag-kind="bench" data-nid="${node.nid}" title="このブロックから下をまとめて移動">⠿</button><strong class="block-label">${escapeHTML(firstHere?capFirst(b.verb?formSurface(node,b):b.text):(b.verb?formSurface(node,b):b.text))}</strong><span class="block-type">${clsLabel}</span><div class="block-actions">${renderMorphTools(b,node,'bench','',node.nid)}<button class="block-action delete" data-action="delete" data-nid="${node.nid}" type="button">削除</button></div></div></div>`;
+}
+function renderWorkbench(){const root=$('rootStack');root.outerHTML=renderSequence(tree,'root',0);const newRoot=$('benchWork').querySelector('.root-stack');newRoot.id='rootStack';updatePreview();$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length;$('hintBtn').disabled=mode==='free'?false:answered;$('checkBtn').classList.toggle('success',answered);if(mode==='free'){$('checkBtn').textContent='確かめる';$('checkBtn').disabled=false;}else{$('checkBtn').textContent=answered?(currentQuestionIndex>=(activeSet()?.questions.length||1)-1?'修了を見る':'次のお題 →'):'確かめる';$('checkBtn').disabled=false;}if(focusNodeId){const el=document.querySelector(`[data-nid="${CSS.escape(focusNodeId)}"]`);if(el)el.classList.add('attention');focusNodeId=null;}}
+function renderMode(){const isFree=mode==='free';$('promptTab').classList.toggle('active',!isFree);$('freeTab').classList.toggle('active',isFree);$('promptRow').classList.toggle('hidden',isFree);$('selectorRow').classList.toggle('hidden',isFree);$('copyPromptBtn').classList.toggle('hidden',!isFree);$('clearFreeBtn').classList.toggle('hidden',!isFree);$('hintBtn').classList.toggle('hidden',isFree);$('checkBtn').classList.toggle('hidden',isFree);$('benchTitle').textContent=isFree?'自由工作':'作業台';$('drawerHint').textContent=isFree?'ブロックをドラッグして自由に組み立てます（最大80語・囲い5段）':'左端の ⠿ をつかんで、右の＋へドラッグ';if(isFree)renderFreeDrawer();else renderQuestionDrawer();renderWorkbench();}
+function updatePromptMeta(){const q=currentQuestion(),s=activeSet();if(!q||!s)return;$('promptTag').textContent=`お題 ${String(currentQuestionIndex+1).padStart(2,'0')}`;$('promptJa').textContent=q.ja;$('promptSub').textContent=q.sub;$('progress').textContent=`${currentQuestionIndex+1}/${s.questions.length}`;$('setSelect').innerHTML='';for(const set of LEVELS[selectedLevel].sets){const opt=document.createElement('option');opt.value=set.id;opt.textContent=`${set.id} ${set.title}`;$('setSelect').append(opt);}$('setSelect').value=selectedSetId;}
+function loadQuestion(index){const s=activeSet();if(!s)return;currentQuestionIndex=index;const q=currentQuestion();tree=deepClone(saved.drafts.prompt[questionKey()]||[]);answered=false;currentFeedback=null;hintStage=0;undoStack=[];redoStack=[];$('hintPanel').classList.add('hidden');$('statusPanel').classList.add('hidden');updatePromptMeta();renderMode();}
+function selectSetLevel(level,setId){selectedLevel=level;const sets=LEVELS[level].sets;if(!sets.length){$('mainGrid').classList.add('hidden');$('promptRow').classList.add('hidden');$('resultView').classList.remove('active');$('emptyLevel').classList.remove('hidden');$('levelSelect').value=level;return;}selectedSetId=setId&&sets.some(s=>s.id===setId)?setId:sets[0].id;currentQuestionIndex=0;$('emptyLevel').classList.add('hidden');$('mainGrid').classList.remove('hidden');$('resultView').classList.remove('active');$('promptRow').classList.remove('hidden');$('levelSelect').value=level;loadQuestion(0);}
+function setMode(next){if(mode===next)return;closeModal();removeDragPreview();saveDraft();mode=next;if(mode==='free'){tree=deepClone(saved.drafts.free||[]);answered=false;undoStack=[];redoStack=[];$('resultView').classList.remove('active');$('emptyLevel').classList.add('hidden');$('mainGrid').classList.remove('hidden');renderMode();}else{loadQuestion(currentQuestionIndex);}saved.lastMode=mode;saveAll();}
+function cycleForm(node,b,scope){const before=deepClone(tree);const idx=FORM_ORDER.indexOf(node.form||'base');node.form=FORM_ORDER[(idx+1)%FORM_ORDER.length];node.person='base';if(scope==='drawer'){drawerMorph[b.id]={form:node.form,person:node.person};saveAll();}else persistHistory(before);renderMode();}
+function cyclePerson(node,b,scope){const before=deepClone(tree);if(b.lemma==='be'){const seq=['base','am','is','are'];const idx=seq.indexOf(node.person||'base');node.person=seq[(idx+1)%seq.length];}else node.person=node.person==='third'?'base':'third';if(scope==='drawer'){drawerMorph[b.id]={form:node.form,person:node.person};saveAll();}else persistHistory(before);renderMode();}
+function handleAction(e){const btn=e.target.closest('[data-action]');if(!btn)return;const action=btn.dataset.action,nid=btn.dataset.nid,node=findNode(tree,nid),b=node?getBlock(node.blockId):null;
+ if(action==='delete-custom'){const id=btn.dataset.block;const strip=nodes=>nodes.filter(n=>{if(n.blockId===id)return false;n.children=strip(n.children||[]);return true;});tree=strip(tree);for(let i=FREE_CATALOG.length-1;i>=0;i--)if(FREE_CATALOG[i].id===id)FREE_CATALOG.splice(i,1);saved.customBlocks=(saved.customBlocks||[]).filter(x=>x.id!==id);delete drawerMorph[id];saveAll();saveDraft();renderMode();toast('自作ブロックを削除しました。');return;}
+ if(action==='form'&&btn.dataset.scope==='drawer'){const bb=getBlock(btn.dataset.block);if(!bb)return;const state=drawerMorph[bb.id]||{form:'base',person:'base'};cycleForm(state,bb,'drawer');return;}
+ if(action==='person'&&btn.dataset.scope==='drawer'){const bb=getBlock(btn.dataset.block);if(!bb)return;const state=drawerMorph[bb.id]||{form:'base',person:'base'};cyclePerson(state,bb,'drawer');return;}
+ if(action==='form'&&node&&b){cycleForm(node,b,'bench');return;}if(action==='person'&&node&&b){cyclePerson(node,b,'bench');return;}
+ if(!node)return;const before=deepClone(tree);
+ if(action==='delete'){const f=findParent(tree,nid);if(f)f.array.splice(f.index,1);}
+ else if(action==='collapse')node.collapsed=!node.collapsed;
+ else if(action==='widen')node.widened=!node.widened;
+ else if(action==='unwrap'){const f=findParent(tree,nid);if(f)f.array.splice(f.index,1,...(node.children||[]));}
+ else if(action==='restore-gap')node.gapVisible=true;
+ else if(action==='remove-gap')node.gapVisible=false;
+ persistHistory(before);renderMode();}
+$('drawerContent').addEventListener('click',handleAction);$('benchWork').addEventListener('click',handleAction);
+
+function removeDragPreview(){
+ const preview=$('dragPreview');preview.innerHTML='';preview.style.display='none';preview.style.transform='translate3d(0,0,0)';
+ $('dragGhost').style.display='none';$('drawerPanel').classList.remove('drag-over');
+ document.querySelectorAll('.insert-slot.active-target').forEach(x=>x.classList.remove('active-target'));
+ document.body.classList.remove('dragging');hoverSlot=null;dragPoint=null;
+ if(dragAutoScrollRAF){cancelAnimationFrame(dragAutoScrollRAF);dragAutoScrollRAF=0;}
+}
+function cleanPreviewClone(el){
+ const clone=el.cloneNode(true);
+ clone.querySelectorAll('.insert-slot,.block-actions,.drag-handle,.mini-tools,button[data-action]').forEach(x=>x.remove());
+ clone.querySelectorAll('[data-nid],[data-parent-id],[data-action],[data-drag-kind]').forEach(x=>{
+  x.removeAttribute('data-nid');x.removeAttribute('data-parent-id');x.removeAttribute('data-action');x.removeAttribute('data-drag-kind');
+ });
+ clone.removeAttribute('data-nid');clone.removeAttribute('data-parent-id');
+ return clone;
+}
+function prepareDragPreview(p){
+ const preview=$('dragPreview');preview.innerHTML='';
+ const rect=p.sourceEl.getBoundingClientRect();p.originRect=rect;
+ let nodes=[p.sourceEl];
+ if(p.kind==='bench'){
+  const parent=p.sourceEl.parentElement;let started=false;nodes=[];
+  for(const child of Array.from(parent.children)){
+   if(child===p.sourceEl)started=true;
+   if(started&&child.matches('.placed-block,.clause-block'))nodes.push(child);
+  }
+ }
+ if(p.kind==='gap')nodes=[p.sourceEl];
+ for(const node of nodes)preview.append(cleanPreviewClone(node));
+ const baseWidth=p.kind==='bench'?(p.sourceEl.parentElement?.getBoundingClientRect().width||rect.width):rect.width;
+ preview.style.width=Math.max(80,Math.min(baseWidth,Math.max(window.innerWidth-16,160)))+'px';
+ preview.style.left=rect.left+'px';preview.style.top=rect.top+'px';
+ preview.style.display='block';preview.style.transform='translate3d(0,0,0)';
+ p.previewEl=preview;p.originLeft=rect.left;p.originTop=rect.top;
+}
+function startPendingDrag(e,sourceEl,kind,captureHost){
+ if(e.button!==undefined&&e.button!==0)return;
+ const rect=sourceEl.getBoundingClientRect();
+ dragPending={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,sourceEl,kind,active:false,
+  nodeId:sourceEl.dataset.nid||null,blockId:sourceEl.dataset.blockId||sourceEl.querySelector('.drag-handle')?.dataset.blockId||null,
+  gapNid:sourceEl.dataset.gapNid||null,gapParent:sourceEl.dataset.gapParent||null,
+  captureHost,grabX:e.clientX-rect.left,grabY:e.clientY-rect.top};
+ try{captureHost?.setPointerCapture?.(e.pointerId);}catch(err){/* capture may fail when the browser has already cancelled the pointer */}
+}
+function activateDrag(){
+ if(!dragPending||dragPending.active)return;
+ const p=dragPending;p.active=true;prepareDragPreview(p);
+ const snapshot=deepClone(tree);
+ dragState={kind:p.kind,snapshot,payload:[],blockId:p.blockId||null,sourceParentId:null,sourceIndex:null,
+  gapNid:p.gapNid||null,gapParent:p.gapParent||null,previewEl:p.previewEl};
+ if(p.kind==='drawer'){
+  const b=getBlock(dragState.blockId);if(!b){dragState=null;removeDragPreview();return;}
+  dragState.payload=[makeNode(b.id)];
+ }else if(p.kind==='bench'){
+  const f=findParent(tree,p.nodeId);if(!f){dragState=null;removeDragPreview();return;}
+  dragState.sourceParentId=f.parentId;dragState.sourceIndex=f.index;
+  // Scratch-style stack semantics: the selected block and every block connected below it move together.
+  dragState.payload=f.array.splice(f.index);
+ }else if(p.kind==='gap'){
+  dragState.sourceParentId=dragState.gapParent;
+ }
+ document.body.classList.add('dragging');$('dragPreview').style.display='block';
+ $('dragGhost').style.display='block';$('dragGhost').textContent=dragState.kind==='gap'?'空所を移動':
+  dragState.payload.length>1?`${dragState.payload.length}ブロックをまとめて移動`:(getBlock(dragState.payload[0]?.blockId)?.text||'ブロックを移動');
+ renderWorkbench();
+ dragPoint={x:p.startX,y:p.startY};startAutoScrollLoop();
+}
+function updateDragVisual(x,y){
+ if(!dragPending?.active)return;
+ const dx=x-dragPending.startX,dy=y-dragPending.startY;
+ $('dragPreview').style.transform=`translate3d(${dx}px,${dy}px,0)`;
+ const tip=$('dragGhost');tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function isPointInside(el,x,y){if(!el)return false;const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
+function targetInsidePayload(parentId){
+ if(!dragState||parentId==='root')return false;
+ return dragState.payload.some(n=>hasDescendant(n,parentId));
+}
+function nearestInsertSlot(x,y){
+ let best=null,bestDistance=Infinity;
+ for(const slot of document.querySelectorAll('#benchWork .insert-slot')){
+  const r=slot.getBoundingClientRect();if(r.width<1||r.height<1)continue;
+  if(targetInsidePayload(slot.dataset.parentId))continue;
+  const px=Math.max(r.left,Math.min(x,r.right)),py=(r.top+r.bottom)/2;
+  const dx=x-px,dy=y-py,dist=Math.hypot(dx,dy);
+  if(dist<bestDistance){bestDistance=dist;best=slot;}
+ }
+ return bestDistance<=48?best:null;
+}
+function findHoverAt(x,y){
+ if(!dragState)return;
+ document.querySelectorAll('.insert-slot.active-target').forEach(x=>x.classList.remove('active-target'));
+ const overDrawer=isPointInside($('drawerPanel'),x,y)&&dragState.kind!=='drawer';
+ $('drawerPanel').classList.toggle('drag-over',overDrawer);
+ hoverSlot=overDrawer?null:nearestInsertSlot(x,y);
+ if(hoverSlot){hoverSlot.classList.add('active-target');$('dragGhost').textContent=hoverSlot.dataset.tooltip||'ここに差し込む';}
+ else if(!overDrawer)$('dragGhost').textContent='光る「＋」に近づけてください';
+ $('dragGhost').style.left=x+'px';$('dragGhost').style.top=y+'px';
+}
+function autoScrollAt(x,y){
+ let moved=false;
+ const bench=$('benchWork'),drawer=$('drawerContent');
+ const scrollZone=isPointInside(bench,x,y)?bench:(isPointInside(drawer,x,y)?drawer:null);
+ if(scrollZone){
+  const r=scrollZone.getBoundingClientRect(),edge=42;
+  if(y<r.top+edge&&scrollZone.scrollTop>0){scrollZone.scrollTop-=Math.max(6,Math.round((r.top+edge-y)*.48));moved=true;}
+  else if(y>r.bottom-edge&&scrollZone.scrollTop+scrollZone.clientHeight<scrollZone.scrollHeight-1){scrollZone.scrollTop+=Math.max(6,Math.round((y-(r.bottom-edge))*.48));moved=true;}
+ }
+ const viewportEdge=26;
+ if(y<viewportEdge&&window.scrollY>0){window.scrollBy(0,-12);moved=true;}
+ else if(y>window.innerHeight-viewportEdge&&window.scrollY+window.innerHeight<document.documentElement.scrollHeight-1){window.scrollBy(0,12);moved=true;}
+ return moved;
+}
+function startAutoScrollLoop(){
+ if(dragAutoScrollRAF)cancelAnimationFrame(dragAutoScrollRAF);
+ const tick=()=>{
+  if(!dragPending?.active||!dragPoint){dragAutoScrollRAF=0;return;}
+  if(autoScrollAt(dragPoint.x,dragPoint.y))findHoverAt(dragPoint.x,dragPoint.y);
+  dragAutoScrollRAF=requestAnimationFrame(tick);
+ };
+ dragAutoScrollRAF=requestAnimationFrame(tick);
+}
+function restoreDragSnapshot(){if(dragState?.snapshot)tree=deepClone(dragState.snapshot);}
+function finishDrag(e){
+ if(!dragPending)return;
+ const p=dragPending,wasActive=p.active;dragPending=null;
+ if(!wasActive||!dragState){removeDragPreview();return;}
+ findHoverAt(e.clientX,e.clientY);
+ const target=hoverSlot,overDrawer=isPointInside($('drawerPanel'),e.clientX,e.clientY)&&dragState.kind!=='drawer';
+ let committed=false;
+ if(dragState.kind==='bench'&&overDrawer){
+  persistHistory(dragState.snapshot);toast('引き出しへ戻しました。↶ で元に戻せます。');committed=true;
+ }else if(dragState.kind==='gap'){
+  if(target&&target.dataset.parentId===dragState.gapParent){
+   const owner=findNode(tree,dragState.gapNid),arr=findArrayByParent(tree,dragState.gapParent);
+   if(owner&&arr){owner.gapIndex=Math.max(0,Math.min(Number(target.dataset.index),arr.length));persistHistory(dragState.snapshot);committed=true;}
+  }
+ }else if(target){
+  const parentId=target.dataset.parentId,index=Number(target.dataset.index),arr=findArrayByParent(tree,parentId);
+  const depth=Number(target.dataset.depth||0),adds=dragState.payload;
+  const prospective=countClauseDepth(adds,depth),wordLimit=currentLimit();
+  const newCount=currentWordCount(tree)+currentWordCount(adds),cyclic=targetInsidePayload(parentId);
+  if(arr&&!cyclic&&depth<=5&&prospective<=5&&newCount<=wordLimit){
+   arr.splice(Math.max(0,Math.min(index,arr.length)),0,...adds);persistHistory(dragState.snapshot);committed=true;
+  }
+ }
+ if(!committed){
+  restoreDragSnapshot();
+  if(dragState.kind!=='bench'||!overDrawer)toast('ブロックはそのままです。光る差し込み先へ動かしてください。');
+  // Rebuild the original stack under the ghost, then glide the ghost back to its source.
+  renderMode();
+  const preview=$('dragPreview');let restoredEl=null;
+  if(p.kind==='bench'&&p.nodeId)restoredEl=document.querySelector(`[data-nid="${CSS.escape(p.nodeId)}"]`);
+  else if(p.kind==='drawer'&&p.blockId){const handle=document.querySelector(`#drawerContent .drag-handle[data-block-id="${CSS.escape(p.blockId)}"]`);restoredEl=handle?.closest('.drawer-item');}
+  else if(p.kind==='gap'&&p.gapNid)restoredEl=document.querySelector(`[data-gap-nid="${CSS.escape(p.gapNid)}"]`);
+  const restoredRect=restoredEl?.getBoundingClientRect();
+  const dx=restoredRect&&p.originRect?restoredRect.left-p.originRect.left:0;
+  const dy=restoredRect&&p.originRect?restoredRect.top-p.originRect.top:0;
+  preview.style.transition='transform 190ms cubic-bezier(.2,.75,.25,1)';
+  requestAnimationFrame(()=>{preview.style.transform=`translate3d(${dx}px,${dy}px,0)`;});
+  setTimeout(()=>{dragState=null;removeDragPreview();},205);
+  return;
+ }
+ removeDragPreview();dragState=null;renderMode();
+}
+function cancelDrag(){
+ if(dragState)restoreDragSnapshot();dragPending=null;dragState=null;removeDragPreview();renderMode();
+}
+document.addEventListener('pointerdown',e=>{
+ const target=e.target;
+ // Drags start only from the ⠿ handle. Touches anywhere else on a block scroll the pane instead.
+ const handle=target.closest('.drag-handle');
+ if(!handle)return;
+ const gap=handle.closest('.gap-placeholder');
+ const block=handle.closest('.placed-block,.clause-block');
+ const drawerItem=handle.closest('.drawer-item');
+ let sourceEl=null,kind=null,captureHost=null;
+ if(gap){sourceEl=gap;kind='gap';captureHost=$('benchWork');}
+ else if(block&&$('benchWork').contains(block)){sourceEl=block;kind='bench';captureHost=$('benchWork');}
+ else if(drawerItem&&$('drawerContent').contains(drawerItem)){sourceEl=drawerItem;kind='drawer';captureHost=$('drawerContent');}
+ if(!sourceEl||!captureHost)return;
+ e.preventDefault();startPendingDrag(e,sourceEl,kind,captureHost);
+});
+document.addEventListener('pointermove',e=>{
+ if(!dragPending||e.pointerId!==dragPending.pointerId)return;
+ const d=Math.hypot(e.clientX-dragPending.startX,e.clientY-dragPending.startY);
+ if(!dragPending.active&&d>=3)activateDrag();
+ if(dragPending.active){e.preventDefault();dragPoint={x:e.clientX,y:e.clientY};updateDragVisual(e.clientX,e.clientY);findHoverAt(e.clientX,e.clientY);}
+},{passive:false});
+document.addEventListener('pointerup',e=>{if(dragPending&&e.pointerId===dragPending.pointerId)finishDrag(e);});
+document.addEventListener('pointercancel',e=>{if(dragPending&&e.pointerId===dragPending.pointerId)cancelDrag();});
+
+function undo(){if(!undoStack.length)return;redoStack.push(deepClone(tree));tree=undoStack.pop();saveDraft();renderMode();}
+function redo(){if(!redoStack.length)return;undoStack.push(deepClone(tree));tree=redoStack.pop();saveDraft();renderMode();}
+function updateBottomButtons(){$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length;}
+$('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);
+function showHint(){if(mode==='free')return;const q=currentQuestion();if(answered||!q)return;hintStage=Math.min(4,hintStage+1);const panel=$('hintPanel');panel.classList.remove('hidden');if(hintStage===1)panel.innerHTML=`<b>ヒント 1 / 4｜注目するまとまり</b><br>${escapeHTML(q.hints.focus)}`;else if(hintStage===2)panel.innerHTML=`<b>ヒント 2 / 4｜文法の考え方</b><br>${escapeHTML(q.hints.think)}`;else if(hintStage===3)panel.innerHTML=`<b>ヒント 3 / 4｜語順の骨格</b><br>${escapeHTML(q.hints.skeleton)}`;else panel.innerHTML=`<b>ヒント 4 / 4｜解答例</b><br>${escapeHTML(prettySentence(flattenWords(treeFromSolution(q.solution)),q.ja.includes('か。')))}<br><button type="button" id="placeAnswer">解答例を置く</button>`;}
+$('hintBtn').addEventListener('click',showHint);$('hintPanel').addEventListener('click',e=>{if(e.target.id==='placeAnswer'){const q=currentQuestion();const before=deepClone(tree);tree=treeFromSolution(q.solution);persistHistory(before);renderMode();$('hintPanel').classList.add('hidden');}});
+function blockKey(b,form,person){if(!b)return'?';if(b.type==='clause')return `c|${b.text}|${b.role||''}|${b.clauseLabel||''}`;if(b.verb)return `v|${b.lemma||b.text}|${form||'base'}|${person||'base'}`;return `w|${b.text}|${b.pos||''}`;}
+function sameShape(actual,expected){if(actual.length!==expected.length)return false;for(let i=0;i<actual.length;i++){const a=actual[i],e=expected[i],ab=getBlock(a.blockId),eb=getBlock(e.id);if(blockKey(ab,a.form,a.person)!==blockKey(eb,e.form,e.person))return false;if(ab?.type==='clause'){const wanted=e.gapVisible!==false&&!!eb.gap;if(!!a.gapVisible!==wanted)return false;if(wanted&&(a.gapIndex||0)!==(e.gapIndex??eb.gapIndex??0))return false;}if(!sameShape(a.children||[],e.children||[]))return false;}return true;}
+function findFirstMismatch(actual,expected,parentId='root'){const max=Math.max(actual.length,expected.length);for(let i=0;i<max;i++){const a=actual[i],e=expected[i];if(!a)return{nid:null,parentId,reason:'必要なブロックが足りません。'};if(!e)return{nid:a.nid,parentId,reason:'余分なブロックがあります。'};const ab=getBlock(a.blockId),eb=getBlock(e.id);if(ab?.verb&&eb?.verb&&(ab.lemma||ab.text)===(eb.lemma||eb.text)&&((a.form||'base')!==(e.form||'base')||(a.person||'base')!==(e.person||'base')))return{nid:a.nid,parentId,reason:'動詞の形・人称が違います。'};if(blockKey(ab,a.form,a.person)!==blockKey(eb,e.form,e.person)){return{nid:a.nid,parentId,reason:ab?.type==='clause'?'囲いの位置・種類を確認しましょう。':'この位置の語を確認しましょう。'};}const b=ab;if(b?.type==='clause'&&!(a.children||[]).length)return{nid:a.nid,parentId,reason:'囲いの中が空いています。'};if(b?.type==='clause'&&b.gap&&(!a.gapVisible||(a.gapIndex||0)!==(e.gapIndex??eb.gapIndex??0)))return{nid:a.nid,parentId,reason:'囲いの空所がありません。または空所の位置が違います。'};const child=findFirstMismatch(a.children||[],e.children||[],a.nid);if(child)return child;}return null;}
+function checkExercise(){if(mode==='free')return;if(answered){if(currentQuestionIndex>=(activeSet()?.questions.length||1)-1)showResult();else loadQuestion(currentQuestionIndex+1);return;}const q=currentQuestion();if(!q)return;const options=[q.solution,...(q.alternatives||[])];const ok=options.some(sol=>sameShape(tree,sol));const panel=$('statusPanel');panel.classList.remove('hidden','good');if(ok){answered=true;const words=flattenWords(tree);panel.classList.add('good');panel.innerHTML=`<h3>✓ できました。</h3><p>${escapeHTML(q.explanation)}</p>`;$('checkBtn').textContent=currentQuestionIndex>=(activeSet()?.questions.length||1)-1?'修了を見る':'次のお題 →';$('checkBtn').classList.add('success');saveDraft();}else{const mismatch=options.map(sol=>findFirstMismatch(tree,sol)).find(x=>x)||{nid:null,reason:'ブロックの順番や囲いの構造を確認しましょう。'};panel.innerHTML=`<h3>もう一度、構造を確認しましょう。</h3><p>${escapeHTML(mismatch.reason||'語順・節の位置を確認しましょう。')}</p><button type="button" id="focusMistake">注目する場所</button>`;currentFeedback=mismatch;$('checkBtn').textContent='確かめる';saveDraft();if(mismatch.nid){document.querySelectorAll('.attention').forEach(x=>x.classList.remove('attention'));const el=document.querySelector(`[data-nid="${CSS.escape(mismatch.nid)}"]`);el?.classList.add('attention');}}}
+$('checkBtn').addEventListener('click',()=>{if(mode==='free')return;checkExercise();});$('statusPanel').addEventListener('click',e=>{if(e.target.id==='focusMistake'){if(currentFeedback?.nid){const el=document.querySelector(`[data-nid="${CSS.escape(currentFeedback.nid)}"]`);el?.scrollIntoView({behavior:'smooth',block:'center'});el?.classList.add('attention');}else $('benchWork').scrollIntoView({behavior:'smooth',block:'center'});}});
+function showResult(){const q=currentQuestion(),s=activeSet();$('mainGrid').classList.add('hidden');$('promptRow').classList.add('hidden');$('resultView').classList.add('active');$('resultSubtitle').textContent=`${LEVELS[selectedLevel].label}・${s.title}`;const complete=new Set(saved.completedSets||[]);complete.add(`${selectedLevel}::${selectedSetId}`);saved.completedSets=[...complete];$('resultMessage').textContent=`${s.questions.length}問すべて完成しました。${saved.completedSets.length} / ${Object.values(LEVELS).reduce((a,l)=>a+(l.plannedSets||0),0)}セット修了`;$('lastJa').textContent=q.ja;$('lastEnglish').textContent=prettySentence(flattenWords(treeFromSolution(q.solution)),q.ja.includes('か。'));$('lastExplanation').textContent=q.explanation;saveAll();}
+$('againBtn').addEventListener('click',()=>{const s=activeSet();for(const q of s.questions)delete saved.drafts.prompt[`${selectedLevel}::${selectedSetId}::${q.id}`];saveAll();$('resultView').classList.remove('active');$('mainGrid').classList.remove('hidden');$('promptRow').classList.remove('hidden');loadQuestion(0);});
+$('resultFreeBtn').addEventListener('click',()=>{setMode('free');$('resultView').classList.remove('active');$('mainGrid').classList.remove('hidden');});
+$('everyoneBtn').addEventListener('click',()=>openModal('みんなの結果','<p>この版はオフラインで動く1ファイル構成のため、他の利用者の結果を集計・表示するサーバー機能はありません。</p>'));
+$('copyPromptBtn').addEventListener('click',()=>{if(mode!=='free'||!currentQuestion())return;const before=deepClone(tree);const key=`${selectedLevel}::${selectedSetId}::${currentQuestion().id}`;tree=deepClone(saved.drafts.prompt[key]||[]);persistHistory(before);renderMode();toast(tree.length?'現在のお題の作業台を自由工作へ写しました。':'お題の作業台は空です。');});
+$('clearFreeBtn').addEventListener('click',()=>{if(mode!=='free')return;const before=deepClone(tree);tree=[];persistHistory(before);renderMode();});
+$('createBlockBtn').addEventListener('click',()=>{if(mode!=='free')return;openModal('ブロックを作成',`<div class="create-form"><label for="customText">ブロックの文字（英単語・語句）</label><input id="customText" type="text" placeholder="例：beautiful / in front of" autocomplete="off"><label for="customPos">品詞</label><select id="customPos"><option value="noun">名詞相当（赤）</option><option value="verb">動詞（青）</option><option value="adj">形容詞相当（黄緑）</option><option value="adv">副詞系（水色）</option><option value="aux">助動詞・be（紫）</option><option value="prep">前置詞（肌色）</option><option value="article">冠詞（グレー）</option></select><button class="save-note" id="saveCustomBlock" type="button">このブロックを追加</button></div>`);$('saveCustomBlock').addEventListener('click',()=>{const text=$('customText').value.trim();if(!text){toast('文字を入力してください。');return;}const pos=$('customPos').value;const def={id:'cu'+Date.now().toString(36),text,pos,custom:true};if(pos==='verb'){def.verb=true;def.lemma=text.toLowerCase();}if(pos==='aux'&&text.toLowerCase()==='be'){def.verb=true;def.lemma='be';}FREE_CATALOG.push(def);saved.customBlocks=[...(saved.customBlocks||[]),def];saveAll();freeSearch='';$('freeSearch').value='';freeFilter=drawerGroupFor(def);$('freeFilter').value=freeFilter;freePage=0;closeModal();renderFreeDrawer();toast('自作ブロックを追加しました。');});});
+$('freeSearch').addEventListener('input',e=>{freeSearch=e.target.value;freePage=0;renderFreeDrawer();});$('freeFilter').addEventListener('change',e=>{freeFilter=e.target.value;freePage=0;renderFreeDrawer();});$('prevPage').addEventListener('click',()=>{freePage=Math.max(0,freePage-1);renderFreeDrawer();});$('nextPage').addEventListener('click',()=>{freePage++;renderFreeDrawer();});
+$('promptTab').addEventListener('click',()=>setMode('prompt'));$('freeTab').addEventListener('click',()=>setMode('free'));
+$('levelSelect').addEventListener('change',e=>{saveDraft();mode='prompt';$('resultView').classList.remove('active');selectSetLevel(e.target.value);});$('setSelect').addEventListener('change',e=>{saveDraft();selectSetLevel(selectedLevel,e.target.value);});$('backBeginner').addEventListener('click',()=>selectSetLevel('beginner','03'));
+$('sizeSlider').addEventListener('input',e=>{const v=Number(e.target.value);document.documentElement.style.setProperty('--scale',v/100);$('sizeValue').textContent=v+'%';});
+function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalBackdrop').classList.add('open');}
+function closeModal(){$('modalBackdrop').classList.remove('open');}
+$('modalClose').addEventListener('click',closeModal);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
+$('helpBtn').addEventListener('click',()=>openModal('使い方',`<p><b>左の引き出しから右の作業台へ</b>、ブロック左端の「⠿」だけをドラッグして運びます。ブロック本体をタップしても追加・移動されません。</p><ul><li>ドラッグ中に現れる破線の「＋」へ近づけ、緑に光った場所で離すと差し込めます。</li><li>置いたブロックの⠿を動かすと、その下につながるブロックも一緒に移動します。</li><li>右端の「削除」で取り除けます。囲いの「解除」は囲いだけを外し、中のブロックを残します。</li><li>関係詞の囲いの中には、先行詞に対応する半透明の空所が表示されます。空所は語数に含まれません。</li><li>動詞の「形」で活用、「人称」で主語に合う形へ切り替えます。動名詞形は名詞相当の赤色です。</li><li>↶／↷で操作を元に戻す・やり直すことができます。</li></ul><p>自由工作は最大80語・囲い5段までです。お題の作業台と自由工作の下書きは別々に保存されます。</p>`));
+$('noteBtn').addEventListener('click',()=>{const q=currentQuestion();const note=saved.notes||q?.note||'';openModal('ノート',`<p>文法メモを端末内に保存できます。</p><textarea id="noteText" placeholder="先行詞・関係詞の役割・気づいたことなど">${escapeHTML(note)}</textarea><button class="save-note" id="saveNote" type="button">ノートを保存</button>`);$('saveNote').addEventListener('click',()=>{saved.notes=$('noteText').value;saveAll();closeModal();toast('ノートを保存しました。');});});
+
+// 初期化
+$('levelSelect').value=selectedLevel;selectSetLevel('beginner','03');
+if(saved.lastMode==='free'&&saved.drafts.free?.length){mode='free';tree=deepClone(saved.drafts.free);renderMode();}
+</script>
+</body>
+</html>
